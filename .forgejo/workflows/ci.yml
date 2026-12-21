@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CI: "true"
+
+jobs:
+  check:
+    runs-on: docker
+    timeout-minutes: 15
+    steps:
+      - name: DNS fallback check
+        run: |
+          set -eu
+          if getent hosts github.com >/dev/null 2>&1; then
+            exit 0
+          fi
+          { printf 'nameserver 1.1.1.1\nnameserver 8.8.8.8\n'; cat /etc/resolv.conf; } > /tmp/resolv.conf.new
+          cat /tmp/resolv.conf.new > /etc/resolv.conf
+
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Go
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.3.0
+        with:
+          go-version-file: go.mod
+          check-latest: true
+
+      - name: Install frontend dependencies
+        run: |
+          cd frontend
+          npm ci --no-audit --no-fund
+
+      - name: Run full CI gate
+        run: make check

@@ -1,0 +1,16 @@
+name: Feature request
+description: Describe a problem you want Omarchy Mac to solve.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe the problem or limitation (not just a proposed solution).
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Mac setup, apps you use, or example themes.

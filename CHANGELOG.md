@@ -1,0 +1,20 @@
+# Changelog
+
+All notable user-visible changes to Omarchy Mac are documented in this file.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-21
+
+### Added
+- Browse ~918 community themes from `themes.omarchy.org` with SHA-256 cached catalog loading and offline fallback.
+- Filter by search query, animation type (`Intro`, `Loop`, `Video`), light/dark mode, hue, and curated collections.
+- Default **Recently Updated** sort order persisted across launches (in both app settings and UI storage).
+- Native, SIP-safe animated desktop wallpapers (`NSWindow` + `AVFoundation` 3-layer zero-flash poster → loop → intro stack) with hardware decoding.
+- Intro video replay triggers for theme/scene switch, screen unlock, wake from sleep, session switch, optional Space switch, and bounds-only **Desktop Comes Into View** detection (zero Screen Recording prompts).
+- Auto-pause controls for fullscreen occlusion, Low Power Mode, and battery power, plus desktop layer placement toggle.
+- Non-destructive, opt-in adapters for macOS Light/Dark Mode (SkyLight with AppleScript fallback), macOS Accent & Highlight colors, Ghostty, iTerm2 Dynamic Profiles, Alacritty, Kitty, WezTerm, VS Code, Cursor, Zed, Neovim, btop, tmux, Obsidian, Starship, JankyBorders, SketchyBar, universal palette exports (`~/.config/omarchy-mac/`), and custom executable hooks.
+- Symlink-safe config writes (`os.Lstat`), comment-preserving JSONC updater for VS Code/Cursor, and one-click **Revert to Original Mac State**.
+- Lightweight menu-bar app (`ActivationPolicyAccessory`, `--background` flag, lazy `WKWebView` picker window) with Launch at Login (`SMAppService`).
+- Universal macOS (`arm64` + `x86_64`) ad-hoc signed `.dmg` and `.zip` release packaging with `SHA256SUMS`.
+- Static marketing and support site published to GitHub Pages (`site/`).

@@ -1,0 +1,17 @@
+{
+  "name": "Omarchy Mac",
+  "short_name": "Omarchy Mac",
+  "description": "Browse and apply 900+ Omarchy themes and living video wallpapers on macOS.",
+  "start_url": "/apple-omarchy-themes/",
+  "display": "standalone",
+  "background_color": "#101217",
+  "theme_color": "#101217",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

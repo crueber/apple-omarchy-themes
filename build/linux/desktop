@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=Omarchy Mac
+Comment=Browse and apply themes.omarchy.org themes and animated wallpapers on macOS
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/omarchy_mac %u
+Terminal=false
+Type=Application
+Icon=omarchy_mac
+Categories=Utility;
+StartupWMClass=omarchy_mac
+
+ 

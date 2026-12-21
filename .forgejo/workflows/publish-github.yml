@@ -1,0 +1,117 @@
+name: publish-github
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Ref to mirror to GitHub"
+        type: string
+        required: false
+        default: "main"
+      bump:
+        description: "Release bump when HEAD is untagged (none, patch, minor, or major)"
+        type: string
+        required: false
+        default: "none"
+
+jobs:
+  publish:
+    runs-on: docker
+    timeout-minutes: 10
+    steps:
+      - name: DNS fallback check
+        run: |
+          set -eu
+          if getent hosts github.com >/dev/null 2>&1; then
+            exit 0
+          fi
+          echo "github.com does not resolve; adding public DNS resolvers for this job" >&2
+          { printf 'nameserver 1.1.1.1\nnameserver 8.8.8.8\n'; cat /etc/resolv.conf; } > /tmp/resolv.conf.new
+          cat /tmp/resolv.conf.new > /etc/resolv.conf
+          getent hosts github.com >/dev/null 2>&1 || { echo "github.com still does not resolve" >&2; exit 1; }
+          server=${GITHUB_SERVER_URL#*://}
+          server=${server%%/*}
+          getent hosts "$server" >/dev/null 2>&1 || { echo "$server still does not resolve" >&2; exit 1; }
+
+      - name: Checkout via plain git
+        env:
+          FORGEJO_JOB_TOKEN: ${{ github.token }}
+          INPUT_REF: ${{ inputs.ref || github.event.inputs.ref || 'main' }}
+        run: |
+          set -eu
+          url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          echo "Checking out ${GITHUB_REPOSITORY} at ${INPUT_REF} from ${GITHUB_SERVER_URL}"
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+          git config --global --add safe.directory '*'
+          git init -q -b main .
+          git remote add origin "$url" 2>/dev/null || git remote set-url origin "$url"
+          if [ -n "${FORGEJO_JOB_TOKEN:-}" ]; then
+            b64=$(printf 'x-access-token:%s' "$FORGEJO_JOB_TOKEN" | base64 | tr -d '\n')
+            git config --local "http.${GITHUB_SERVER_URL}/.extraheader" "AUTHORIZATION: basic ${b64}"
+          fi
+          git fetch --prune --tags origin '+refs/heads/*:refs/remotes/origin/*'
+          ref="${INPUT_REF:-main}"
+          if git show-ref --verify --quiet "refs/remotes/origin/${ref}"; then
+            git checkout --force -B "$ref" "refs/remotes/origin/${ref}"
+          elif git show-ref --verify --quiet "refs/tags/${ref}"; then
+            git checkout --force "refs/tags/${ref}"
+          else
+            git fetch --quiet origin "$ref" || true
+            git checkout --force "$ref" 2>/dev/null || git checkout --force "$GITHUB_SHA"
+          fi
+
+      - name: Verify repo & marketing site gates
+        run: |
+          set -euo pipefail
+          make repo-check product-check
+
+      - name: Prepare optional release tag on Forgejo
+        env:
+          FORGEJO_TAG_TOKEN: ${{ secrets.OMARCHY_MAC_TAG_TOKEN || secrets.TAG_TOKEN }}
+          FORGEJO_SERVER_URL: ${{ github.server_url }}
+          FORGEJO_REPO: ${{ github.repository }}
+          TARGET_REF: ${{ inputs.ref || github.event.inputs.ref || 'main' }}
+          BUMP: ${{ inputs.bump || github.event.inputs.bump || 'none' }}
+        run: |
+          set -euo pipefail
+          BUMP="${BUMP:-none}"
+          if [ "$BUMP" = "none" ]; then
+            exit 0
+          fi
+          before_sha="$(git rev-parse HEAD)"
+          bash scripts/prepare-release.sh "$BUMP"
+          after_sha="$(git rev-parse HEAD)"
+          new_tag="$(git tag --points-at HEAD 'v[0-9]*.[0-9]*.[0-9]*' | head -n 1 || true)"
+          if [ "$before_sha" != "$after_sha" ] && [ -n "$new_tag" ]; then
+            if [ -z "${FORGEJO_TAG_TOKEN:-}" ]; then
+              echo "ERROR: configure secrets.OMARCHY_MAC_TAG_TOKEN or push the tag locally." >&2
+              exit 1
+            fi
+            server_base="${FORGEJO_SERVER_URL%/}"
+            git config --local --unset-all "http.${server_base}/.extraheader" || true
+            FG_B64="$(printf 'x-access-token:%s' "$FORGEJO_TAG_TOKEN" | base64 | tr -d '\n')"
+            GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0="http.${server_base}/.extraHeader" \
+            GIT_CONFIG_VALUE_0="Authorization: Basic ${FG_B64}" \
+              git push "${server_base}/${FORGEJO_REPO}.git" "HEAD:refs/heads/${TARGET_REF}" "refs/tags/${new_tag}"
+          fi
+
+      - name: Push public mirror to GitHub
+        env:
+          GITHUB_MIRROR_TOKEN: ${{ secrets.GITHUB_MIRROR_TOKEN || secrets.PUBLISH_GITHUB_TOKEN }}
+          TARGET_REF: ${{ inputs.ref || github.event.inputs.ref || 'main' }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GITHUB_MIRROR_TOKEN:-}" ]; then
+            echo "ERROR: Configure secrets.GITHUB_MIRROR_TOKEN or secrets.PUBLISH_GITHUB_TOKEN on Forgejo." >&2
+            exit 1
+          fi
+          if [[ ! "$TARGET_REF" =~ ^[A-Za-z0-9._/-]+$ ]] || [[ "$TARGET_REF" == *".."* ]] || [[ "$TARGET_REF" == -* ]]; then
+            echo "ERROR: Invalid target ref: ${TARGET_REF}" >&2
+            exit 1
+          fi
+          AUTH_B64="$(printf 'x-access-token:%s' "$GITHUB_MIRROR_TOKEN" | base64 | tr -d '\n')"
+          GIT_CONFIG_COUNT=1 \
+          GIT_CONFIG_KEY_0="http.https://github.com/.extraHeader" \
+          GIT_CONFIG_VALUE_0="Authorization: Basic ${AUTH_B64}" \
+            git push "https://github.com/crueber/apple-omarchy-themes.git" "HEAD:refs/heads/${TARGET_REF}" --tags

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Omarchy Mac Obsidian Prism icon">
+  <defs>
+    <linearGradient id="om-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a2d36"/>
+      <stop offset="55%" stop-color="#17191f"/>
+      <stop offset="100%" stop-color="#101216"/>
+    </linearGradient>
+    <linearGradient id="om-tl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6d894"/>
+      <stop offset="60%" stop-color="#d7a252"/>
+      <stop offset="100%" stop-color="#5c4932"/>
+    </linearGradient>
+    <linearGradient id="om-tr" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b8c4d4"/>
+      <stop offset="50%" stop-color="#4e5866"/>
+      <stop offset="100%" stop-color="#222730"/>
+    </linearGradient>
+    <linearGradient id="om-bl" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#769d6d"/>
+      <stop offset="50%" stop-color="#4a7d6c"/>
+      <stop offset="100%" stop-color="#263336"/>
+    </linearGradient>
+    <linearGradient id="om-br" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#9fe5e8"/>
+      <stop offset="48%" stop-color="#56a7b3"/>
+      <stop offset="100%" stop-color="#202a36"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#om-bg)" stroke="#4c515f" stroke-width="2"/>
+  <polygon points="64,14 22,64 64,64" fill="url(#om-tl)"/>
+  <polygon points="64,14 106,64 64,64" fill="url(#om-tr)"/>
+  <polygon points="64,114 22,64 64,64" fill="url(#om-bl)"/>
+  <polygon points="64,114 106,64 64,64" fill="url(#om-br)"/>
+  <polygon points="64,14 106,64 64,114 22,64" fill="none" stroke="#dbe2ec" stroke-opacity="0.45" stroke-width="2"/>
+  <polygon points="64,28 84,64 64,100 44,64" fill="#eef4fa" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1.5"/>
+  <line x1="22" y1="64" x2="106" y2="64" stroke="#eef4fa" stroke-opacity="0.45" stroke-width="1.5"/>
+</svg>

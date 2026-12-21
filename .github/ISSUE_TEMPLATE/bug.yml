@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a bug or unexpected behavior in Omarchy Mac.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Omarchy Mac version & macOS version
+      placeholder: "e.g. v0.1.0 on macOS 26.6.2 (Apple Silicon)"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Clear steps so we can reproduce the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true

@@ -1,0 +1,85 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to build and publish (e.g. v0.1.0)"
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  macos-release:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Set up Go
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.3.0
+        with:
+          go-version-file: go.mod
+
+      - name: Set up Node.js
+        uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: "20"
+
+      - name: Install Wails v3 CLI
+        run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
+
+      - name: Build frontend assets
+        run: |
+          cd frontend
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Run Go race tests
+        run: go test -race ./...
+
+      - name: Build Universal self-signed DMG, ZIP, and SHA256SUMS
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          VERSION="${TAG}" make release
+
+      - name: Verify checksums
+        run: |
+          cd dist
+          shasum -a 256 -c SHA256SUMS
+
+      - name: Create draft release, upload assets, and publish
+        run: |
+          set -euo pipefail
+          TAG="${{ inputs.tag || github.ref_name }}"
+          CLEAN_VER="${TAG#v}"
+          NOTES_FILE="$(mktemp)"
+          trap 'rm -f "$NOTES_FILE"' EXIT
+          awk -v v="$CLEAN_VER" '$0 ~ "^## \\["v"\\]" {f=1; next} /^## / && f {exit} f' CHANGELOG.md > "$NOTES_FILE" || true
+          if [ ! -s "$NOTES_FILE" ]; then
+            printf 'Release %s.\n' "$TAG" > "$NOTES_FILE"
+          fi
+          cat >> "$NOTES_FILE" <<'EOF'
+
+          ---
+          ### First launch on macOS (self-signed build)
+          This build is **ad-hoc signed (self-signed)** without Apple notarization:
+          - **macOS 15 Sequoia / 26 Tahoe:** Open once → **System Settings → Privacy & Security** → **Open Anyway**.
+          - **macOS 14 Sonoma:** Right-click `Omarchy Mac.app` → **Open** → **Open**.
+          - **Terminal:** `xattr -dr com.apple.quarantine "/Applications/Omarchy Mac.app"`
+          EOF
+
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --draft --verify-tag --title "Omarchy Mac $TAG" --notes-file "$NOTES_FILE"
+          gh release upload "$TAG" dist/* --clobber
+          gh release edit "$TAG" --draft=false --latest
