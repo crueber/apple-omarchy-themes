@@ -77,4 +77,4 @@ release: ## Build Universal macOS self-signed release artifacts in dist/
 	@VERSION="$(VERSION)" bash scripts/make-dmg.sh
 
 publish: ## Dispatch Forgejo -> GitHub mirror workflow
-	tea actions workflows dispatch publish-github.yml --ref main --input ref=main --input bump=none
+	tea api -X POST /repos/crueber/apple-omarchy-themes/actions/workflows/publish-github.yml/dispatches --login git.packden.us -d '{"ref":"main","inputs":{"ref":"main","bump":"none"}}'
