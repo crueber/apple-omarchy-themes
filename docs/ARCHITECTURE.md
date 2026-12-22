@@ -1,12 +1,12 @@
 # Architecture
 
-Omarchy Themes for Mac is a single-binary macOS desktop utility built with **Go**, **Wails v3**, **React + TypeScript**, and native **Objective-C** (`AppKit`, `AVFoundation`, `CoreGraphics`, `ServiceManagement`) compiled via CGo.
+Omarchy Themes for Mac is a single-binary macOS desktop utility built with **Go**, **Wails v3**, **Vanilla JavaScript** (Vite), and native **Objective-C** (`AppKit`, `AVFoundation`, `CoreGraphics`, `ServiceManagement`) compiled via CGo.
 
 ## System Overview
 
 ```text
-React/TS UI (WKWebView, lazy-loaded & closed on dismiss)
-        │  Wails v3 typed bindings + events
+Vanilla JS UI (WKWebView, lazy-loaded & closed on dismiss)
+        │  Wails v3 JS bindings + events
         ▼
 internal/service (OmarchyService)
    ├── internal/catalog   ──► cdn.themes.omarchy.org/v1/catalog.json (SHA-256 cached)

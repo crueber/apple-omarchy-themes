@@ -7,8 +7,7 @@ Omarchy Themes for Mac is licensed under the MIT License (`LICENSE`).
 - **Go** (`go.mod`) — BSD-3-Clause — https://go.dev/
 - **Wails v3** (`github.com/wailsapp/wails/v3`, `@wailsio/runtime`) — MIT License — https://github.com/wailsapp/wails
 - **BurntSushi/toml** (`github.com/BurntSushi/toml`) — MIT License — https://github.com/BurntSushi/toml
-- **React & React DOM** (`react`, `react-dom`) — MIT License — https://react.dev/
-- **Vite** (`vite`, `@vitejs/plugin-react`) — MIT License — https://vite.dev/
+- **Vite** (`vite`) — MIT License — https://vite.dev/
 - **Inter Font** (`frontend/public/Inter-Medium.ttf`) — SIL Open Font License 1.1 (`frontend/Inter Font License.txt`) — https://rsms.me/inter/
 
 ## Community Themes

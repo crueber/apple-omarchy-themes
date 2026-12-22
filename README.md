@@ -39,7 +39,7 @@ Omarchy has over **900 community-crafted themes** — including more than **240 
 
 ## Quick Start
 
-1. Download **`Omarchy-Themes-for-Mac-0.3.0-universal.dmg`** from [GitHub Releases](https://github.com/crueber/apple-omarchy-themes/releases/latest) (works on both Apple Silicon and Intel Macs, macOS 13+).
+1. Download **`Omarchy-Themes-for-Mac-0.3.1-universal.dmg`** from [GitHub Releases](https://github.com/crueber/apple-omarchy-themes/releases/latest) (works on both Apple Silicon and Intel Macs, macOS 13+).
 2. Open the DMG and drag **Omarchy Themes for Mac** into **Applications**.
 3. Pick any theme from the **Explore** tab and click **Apply**.
 
@@ -98,7 +98,7 @@ internal/state/          Settings, active state, and capture-once OriginalMacSta
 internal/updater/        Daily GitHub Releases checker, SHA-256 verifier, zip extractor & swap helper
 internal/version/        Single-source app version (injected via ldflags on release builds)
 internal/service/        Wails-bound OmarchyService API
-frontend/                React + TypeScript + Vite picker UI (committed Wails bindings)
+frontend/                Vanilla JS + Vite picker UI (committed Wails bindings)
 site/                    Zero-framework static marketing site for GitHub Pages
 ```
 

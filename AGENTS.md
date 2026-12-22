@@ -15,7 +15,7 @@ Always drive workflows through `Makefile`:
 
 - `make dev` — Wails v3 dev mode
 - `make fmt` / `make fmt-check` — Go formatting
-- `make lint` — `go vet` + frontend `tsc --noEmit`
+- `make lint` — `go vet` + frontend JS syntax check (`node --check`) & Vite build
 - `make test` — Go `-race` tests (OS-aware: full tree on macOS, `./internal/...` on Linux)
 - `make repo-check` — `scripts/check-repo.sh`
 - `make product-check` — `scripts/check-product.sh`

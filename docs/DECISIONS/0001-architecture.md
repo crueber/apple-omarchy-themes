@@ -9,8 +9,8 @@ We want a lightweight, universal macOS app that lets any Mac user browse all ~91
 
 ## Decision
 
-1. **Go + Wails v3 (`v3.1.0`) + React/TS UI:**
-   - Wails v3 provides native `SystemTray`, `dock.HideAppIcon()`/`ShowAppIcon()`, multi-window support, and typed Go-to-TS bindings without bundling Chromium/Electron.
+1. **Go + Wails v3 (`v3.1.0`) + Vanilla JS UI:**
+   - Wails v3 provides native `SystemTray`, `dock.HideAppIcon()`/`ShowAppIcon()`, multi-window support, and Go-to-JS bindings without bundling Chromium/Electron.
    - Start headless (`ActivationPolicyAccessory`) and lazily create/`Close()` the picker `WKWebView` so idle RAM stays low while wallpapers run.
 2. **Native CGo Objective-C desktop video layer (`internal/macos/`):**
    - Uses borderless desktop-level `NSWindow` overlays with `AVPlayerLooper` + `AVPlayer` (hardware-decoded via VideoToolbox).

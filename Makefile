@@ -21,8 +21,8 @@ fmt-check: ## Verify Go formatting
 		echo "Unformatted Go files:"; echo "$$unformatted"; exit 1; \
 	fi
 
-lint: ## Run Go vet and frontend TypeScript check
-	cd frontend && npm run build && npx tsc --noEmit
+lint: ## Run Go vet and frontend JS syntax check + build
+	cd frontend && npm run lint && npm run build
 ifeq ($(UNAME_S),Darwin)
 	go vet ./...
 else

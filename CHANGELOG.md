@@ -4,6 +4,12 @@ All notable user-visible changes to Omarchy Themes for Mac are documented in thi
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-22
+
+### Changed
+- Rebuilt the picker frontend in zero-framework **Vanilla JavaScript** (ES modules + Vite, plain JS Wails bindings), removing React, ReactDOM, `@vitejs/plugin-react`, and TypeScript with full visual and functional parity (61% smaller JS bundle).
+- Replaced the legacy diamond mark in the window titlebar header with the **Obsidian Prism** app icon.
+
 ## [0.3.0] - 2026-12-22
 
 ### Added

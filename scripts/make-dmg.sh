@@ -5,7 +5,7 @@ set -euo pipefail
 # Supports both native macOS hosts and Linux hosts configured via scripts/setup-darwin-cross.sh.
 APP_DISPLAY="Omarchy Themes for Mac"
 BIN_NAME="omarchy-themes-for-mac"
-VERSION="${VERSION:-0.3.0}"
+VERSION="${VERSION:-0.3.1}"
 CLEAN_VER="${VERSION#v}"
 HOST_OS="$(uname -s)"
 APP_DIR="dist/${APP_DISPLAY}.app"
@@ -20,7 +20,7 @@ mkdir -p dist bin
 
 echo "==> Building frontend & bindings..."
 if [ "${HOST_OS}" = "Darwin" ] && command -v wails3 >/dev/null 2>&1; then
-  wails3 generate bindings -f '-tags production -trimpath -buildvcs=false -ldflags="-w -s"' -clean=true -ts -i
+  wails3 generate bindings -f '-tags production -trimpath -buildvcs=false -ldflags="-w -s"' -clean=true
 fi
 (cd frontend && npm ci --no-audit --no-fund && npm run build)
 
