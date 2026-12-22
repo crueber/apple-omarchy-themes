@@ -7,7 +7,7 @@ If you discover a security vulnerability in Omarchy Themes for Mac, please repor
 Please do **not** open public issues for unpatched vulnerabilities.
 
 - **Initial acknowledgement:** within 5 business days
-- **Supported versions:** latest tagged release (`v0.2.x`) and `main`
+- **Supported versions:** latest tagged release (`v0.3.x`) and `main`
 
 ## Scope & Security Model
 

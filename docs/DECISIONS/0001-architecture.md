@@ -23,5 +23,5 @@ We want a lightweight, universal macOS app that lets any Mac user browse all ~91
 ## Consequences
 
 - Must build with `CGO_ENABLED=1` on macOS (cannot use Wails' `-tags purego` for the Darwin app bundle).
-- Linux CI (`ubuntu-latest` / Forgejo `docker`) runs tests and linting on pure-Go `./internal/...` packages plus the frontend build; full CGo/AppKit compilation is verified on GitHub Actions `macos-latest`.
+- Linux CI (`ubuntu-latest` / Forgejo `docker`) runs tests and linting on pure-Go `./internal/...` packages plus the frontend build; Universal (`arm64` + `x86_64`) CGo/AppKit releases cross-compile on GitHub Actions `ubuntu-latest` using Zig + the macOS SDK and Wails v3 pure-Go signing/DMG tooling.
 - Releases are distributed as Universal (`arm64` + `x86_64`) ad-hoc signed `.dmg` and `.zip` bundles until an Apple Developer ID certificate is available.

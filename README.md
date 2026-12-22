@@ -39,7 +39,7 @@ Omarchy has over **900 community-crafted themes** — including more than **240 
 
 ## Quick Start
 
-1. Download **`Omarchy-Themes-for-Mac-0.3.2-universal.dmg`** from [GitHub Releases](https://github.com/crueber/apple-omarchy-themes/releases/latest) (works on both Apple Silicon and Intel Macs, macOS 13+).
+1. Download **`Omarchy-Themes-for-Mac-0.3.3-universal.dmg`** from [GitHub Releases](https://github.com/crueber/apple-omarchy-themes/releases/latest) (works on both Apple Silicon and Intel Macs, macOS 13+).
 2. Open the DMG and drag **Omarchy Themes for Mac** into **Applications**.
 3. Pick any theme from the **Explore** tab and click **Apply**.
 

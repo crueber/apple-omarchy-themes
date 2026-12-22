@@ -66,7 +66,7 @@ export function createDrawerView({ onClose, onApply, onDownloadAll, onOpenRepo, 
     if (!t) return;
     const metaParts = [`by @${t.author?.login || "community"}`, `★ ${t.stars ?? 0}`];
     if (t.license) metaParts.push(t.license);
-    if (t.total_bytes) metaParts.push(formatBytes(t.total_bytes));
+    if (t.backgrounds?.total_bytes) metaParts.push(formatBytes(t.backgrounds.total_bytes));
 
     setChildren(
       headerNode,
@@ -262,7 +262,8 @@ export function createDrawerView({ onClose, onApply, onDownloadAll, onOpenRepo, 
                     !sc.has_direct_video &&
                     el("span", { className: "badge badge-loop" }, "Loop"),
                   sc.has_direct_video && el("span", { className: "badge badge-video" }, "Video"),
-                  sc.cached && el("span", { className: "badge badge-ok" }, "Cached")
+                  (sc.still_downloaded || sc.intro_downloaded || sc.loop_downloaded) &&
+                    el("span", { className: "badge badge-ok" }, "Cached")
                 )
               )
             )

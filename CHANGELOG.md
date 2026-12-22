@@ -4,6 +4,13 @@ All notable user-visible changes to Omarchy Themes for Mac are documented in thi
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-22
+
+### Fixed
+- Fixed theme download size (`backgrounds.total_bytes`) and per-scene **Cached** badges (`still_downloaded` / `intro_downloaded` / `loop_downloaded`) in the theme detail drawer.
+- Hardened async drawer refreshes against mid-request theme switches, kept the **Revert** button synced when reverting from the menu-bar tray, optional-chained nullable catalog responses, and added error handlers on scene/link actions.
+- Polished marketing site showcase tab vertical alignment and removed stale config/doc version strings and Dependabot config from the read-only GitHub mirror.
+
 ## [0.3.2] - 2026-12-22
 
 ### Fixed

@@ -83,7 +83,7 @@ export const EMPTY_CACHE = {
 
 export const EMPTY_UPDATE_STATUS = {
   state: "idle",
-  current_version: "0.3.2",
+  current_version: "0.3.3",
   latest_version: "",
   release_name: "",
   release_notes: "",

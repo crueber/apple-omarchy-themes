@@ -103,7 +103,7 @@ const replayBtn = el(
     type: "button",
     className: "btn btn-sm",
     style: { display: "none" },
-    onClick: () => void ReplayIntro(),
+    onClick: () => void ReplayIntro().catch((err) => setError(String(err))),
   },
   "Replay Intro"
 );
@@ -159,10 +159,10 @@ const exploreView = createExploreView({
 
 const wallpaperView = createWallpaperView({
   onUpdateSettings: (next) => void handleUpdateSettings(next),
-  onSwitchScene: (stem) => void SwitchScene(stem),
-  onNextScene: () => void NextScene(),
-  onReplayIntro: () => void ReplayIntro(),
-  onTogglePause: () => void TogglePause(),
+  onSwitchScene: (stem) => void SwitchScene(stem).catch((err) => setError(String(err))),
+  onNextScene: () => void NextScene().catch((err) => setError(String(err))),
+  onReplayIntro: () => void ReplayIntro().catch((err) => setError(String(err))),
+  onTogglePause: () => void TogglePause().catch((err) => setError(String(err))),
 });
 
 const adaptersView = createAdaptersView({
@@ -174,7 +174,7 @@ const adaptersView = createAdaptersView({
   onCheckForUpdates: () => void handleCheckForUpdates(),
   onInstallUpdate: () => void handleInstallUpdate(),
   onClearSkippedUpdate: () => void handleClearSkippedUpdate(),
-  onOpenExternalURL: (url) => void OpenExternalURL(url),
+  onOpenExternalURL: (url) => void OpenExternalURL(url).catch((err) => setError(String(err))),
   onCopy: (txt, label) => void handleCopy(txt, label),
 });
 
@@ -185,7 +185,7 @@ const drawerView = createDrawerView({
   },
   onApply: (stem, mode) => void handleApply(stem, mode),
   onDownloadAll: () => void handleDownloadAll(),
-  onOpenRepo: (url) => void OpenExternalURL(url),
+  onOpenRepo: (url) => void OpenExternalURL(url).catch((err) => setError(String(err))),
   onCopy: (txt, label) => void handleCopy(txt, label),
 });
 
@@ -472,11 +472,11 @@ async function loadCatalog(forceRefresh) {
 
   try {
     const res = await GetCatalog(forceRefresh);
-    store.themes = res.themes ?? [];
-    store.collections = res.collections ?? [];
-    store.installedSlugs = new Set(res.installed_slugs ?? []);
+    store.themes = res?.themes ?? [];
+    store.collections = res?.collections ?? [];
+    store.installedSlugs = new Set(res?.installed_slugs ?? []);
     if (forceRefresh) {
-      showToast(`Catalog refreshed (${res.themes?.length ?? 0} themes)`);
+      showToast(`Catalog refreshed (${res?.themes?.length ?? 0} themes)`);
     }
   } catch (err) {
     store.error = `Could not load catalog: ${String(err)}`;
@@ -539,6 +539,8 @@ async function openTheme(theme) {
 
 async function handleApply(sceneStem, mode) {
   if (!store.selectedTheme) return;
+  const targetSlug = store.selectedTheme.slug;
+  const targetName = store.selectedTheme.name;
   store.applying = true;
   store.error = "";
   store.lastResults = null;
@@ -547,24 +549,26 @@ async function handleApply(sceneStem, mode) {
   renderDrawer();
   try {
     const res = await ApplyTheme({
-      slug: store.selectedTheme.slug,
+      slug: targetSlug,
       scene_stem: sceneStem,
       wallpaper_mode: mode,
     });
     if (res) {
       if (res.active) store.active = res.active;
-      store.lastResults = res.adapter_results ?? null;
+      if (store.selectedTheme?.slug === targetSlug) {
+        store.lastResults = res.adapter_results ?? null;
+      }
       const next = new Set(store.installedSlugs);
-      next.add(store.selectedTheme.slug);
+      next.add(targetSlug);
       store.installedSlugs = next;
-      showToast(`Applied ${store.selectedTheme.name}`);
+      showToast(`Applied ${targetName}`);
     }
     const [detail, ci, lv] = await Promise.all([
-      GetThemeDetail(store.selectedTheme.slug),
+      GetThemeDetail(targetSlug),
       GetCacheInfo(),
       GetLiveStatus(),
     ]);
-    if (detail && store.selectedTheme) store.themeDetail = detail;
+    if (detail && store.selectedTheme?.slug === targetSlug) store.themeDetail = detail;
     if (ci) store.cacheInfo = ci;
     if (lv) store.live = lv;
     syncActiveScenes();
@@ -582,20 +586,22 @@ async function handleApply(sceneStem, mode) {
 
 async function handleDownloadAll() {
   if (!store.selectedTheme) return;
+  const targetSlug = store.selectedTheme.slug;
+  const targetName = store.selectedTheme.name;
   store.downloadingAll = true;
   renderDrawer();
   try {
-    await DownloadAllScenes(store.selectedTheme.slug);
+    await DownloadAllScenes(targetSlug);
     const next = new Set(store.installedSlugs);
-    next.add(store.selectedTheme.slug);
+    next.add(targetSlug);
     store.installedSlugs = next;
     const [detail, ci] = await Promise.all([
-      GetThemeDetail(store.selectedTheme.slug),
+      GetThemeDetail(targetSlug),
       GetCacheInfo(),
     ]);
-    if (store.selectedTheme) store.themeDetail = detail;
+    if (detail && store.selectedTheme?.slug === targetSlug) store.themeDetail = detail;
     if (ci) store.cacheInfo = ci;
-    showToast(`Cached all scenes for ${store.selectedTheme.name}`);
+    showToast(`Cached all scenes for ${targetName}`);
   } catch (err) {
     setError(`Download failed: ${String(err)}`);
   } finally {
@@ -784,9 +790,13 @@ try {
   });
   Events.On("engine:status", (ev) => {
     if (!ev.data) return;
+    const prevHasOriginal = store.live.has_original_state;
     store.live = ev.data;
     // Patch coverage meter in-place so range sliders are never interrupted
     if (store.tab === "wallpaper") wallpaperView.updateLive(ev.data);
+    if (store.tab === "adapters" && prevHasOriginal !== ev.data.has_original_state) {
+      renderActiveTab();
+    }
   });
   Events.On("update:status", (ev) => {
     if (!ev.data) return;

@@ -253,6 +253,9 @@ img {
 }
 
 .showcase-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
