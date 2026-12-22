@@ -4,6 +4,12 @@ All notable user-visible changes to Omarchy Themes for Mac are documented in thi
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-22
+
+### Fixed
+- Fixed `ApplyTheme` in the Vanilla JS UI passing positional arguments instead of an `ApplyThemeRequest` object, restoring theme application and properly unpacking `active` and `adapter_results`.
+- Added zero-dependency `frontend/check-bindings.mjs` to `npm run lint` to verify all imported Wails bindings and argument counts against `omarchyservice.js`.
+
 ## [0.3.1] - 2026-12-22
 
 ### Changed

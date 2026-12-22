@@ -238,7 +238,7 @@ export function createAdaptersView({
           el(
             "p",
             { className: "card-subtitle" },
-            `Version v${up.current_version || "0.3.1"} · ${getUpdateSummary(up)}`
+            `Version v${up.current_version || "0.3.2"} · ${getUpdateSummary(up)}`
           )
         ),
         el(

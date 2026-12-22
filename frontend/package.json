@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "lint": "node --check src/main.js src/constants.js src/dom.js src/views/explore.js src/views/drawer.js src/views/wallpaper.js src/views/adapters.js",
+    "lint": "node --check src/main.js src/constants.js src/dom.js src/views/explore.js src/views/drawer.js src/views/wallpaper.js src/views/adapters.js && node check-bindings.mjs",
     "build:dev": "vite build --minify false --mode development",
     "build": "vite build --mode production",
     "preview": "vite preview"

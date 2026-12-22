@@ -540,26 +540,41 @@ async function openTheme(theme) {
 async function handleApply(sceneStem, mode) {
   if (!store.selectedTheme) return;
   store.applying = true;
+  store.error = "";
   store.lastResults = null;
+  store.progress = null;
+  renderBanners();
   renderDrawer();
   try {
-    const results = await ApplyTheme(store.selectedTheme.slug, sceneStem, mode);
-    store.lastResults = results ?? [];
-    const next = new Set(store.installedSlugs);
-    next.add(store.selectedTheme.slug);
-    store.installedSlugs = next;
-    const [act, lv, ci] = await Promise.all([GetActiveState(), GetLiveStatus(), GetCacheInfo()]);
-    if (act) store.active = act;
-    if (lv) store.live = lv;
+    const res = await ApplyTheme({
+      slug: store.selectedTheme.slug,
+      scene_stem: sceneStem,
+      wallpaper_mode: mode,
+    });
+    if (res) {
+      if (res.active) store.active = res.active;
+      store.lastResults = res.adapter_results ?? null;
+      const next = new Set(store.installedSlugs);
+      next.add(store.selectedTheme.slug);
+      store.installedSlugs = next;
+      showToast(`Applied ${store.selectedTheme.name}`);
+    }
+    const [detail, ci, lv] = await Promise.all([
+      GetThemeDetail(store.selectedTheme.slug),
+      GetCacheInfo(),
+      GetLiveStatus(),
+    ]);
+    if (detail && store.selectedTheme) store.themeDetail = detail;
     if (ci) store.cacheInfo = ci;
+    if (lv) store.live = lv;
     syncActiveScenes();
-    showToast(`Applied ${store.selectedTheme.name}`);
   } catch (err) {
     setError(`Apply failed: ${String(err)}`);
   } finally {
     store.applying = false;
     store.progress = null;
     renderChrome();
+    renderBanners();
     renderActiveTab();
     renderDrawer();
   }
