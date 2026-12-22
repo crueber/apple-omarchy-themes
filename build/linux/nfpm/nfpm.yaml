@@ -3,7 +3,7 @@
 #
 # The lines below are called `modelines`. See `:help modeline`
 
-name: "omarchy_mac"
+name: "omarchy_themes_for_mac"
 arch: ${GOARCH}
 platform: "linux"
 version: "0.1.0"
@@ -17,12 +17,12 @@ license: "MIT"
 release: "1"
 
 contents:
-  - src: "./bin/omarchy_mac"
-    dst: "/usr/local/bin/omarchy_mac"
+  - src: "./bin/omarchy_themes_for_mac"
+    dst: "/usr/local/bin/omarchy_themes_for_mac"
   - src: "./build/appicon.png"
-    dst: "/usr/share/icons/hicolor/128x128/apps/omarchy_mac.png"
-  - src: "./build/linux/omarchy_mac.desktop"
-    dst: "/usr/share/applications/omarchy_mac.desktop"
+    dst: "/usr/share/icons/hicolor/128x128/apps/omarchy_themes_for_mac.png"
+  - src: "./build/linux/omarchy_themes_for_mac.desktop"
+    dst: "/usr/share/applications/omarchy_themes_for_mac.desktop"
 
 # Default dependencies for the GTK4 + WebKitGTK 6.0 stack (Ubuntu 24.04+ / Debian 13+)
 depends:

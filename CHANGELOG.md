@@ -1,8 +1,14 @@
 # Changelog
 
-All notable user-visible changes to Omarchy Mac are documented in this file.
+All notable user-visible changes to Omarchy Themes for Mac are documented in this file.
 
 ## [Unreleased]
+
+## [0.2.0] - 2026-12-22
+
+### Changed
+- Renamed application from **Omarchy Mac** to **Omarchy Themes for Mac** across the macOS app bundle (`Omarchy Themes for Mac.app`), executable (`omarchy-themes-for-mac`), bundle identifier (`us.packden.omarchy-themes-for-mac`), release artifacts (`Omarchy-Themes-for-Mac-0.2.0-universal.dmg` / `.zip`), Application Support folder (`~/Library/Application Support/OmarchyThemesForMac`), universal exports (`~/.config/omarchy-themes-for-mac/`), adapter theme/profile identifiers, UI, social preview card, screenshots, marketing site, documentation, and CI/release workflows.
+- Repository URLs (`apple-omarchy-themes`) and Go module path remain unchanged.
 
 ## [0.1.0] - 2026-12-21
 

@@ -1,14 +1,14 @@
 <div align="center">
-  <img src="assets/social/card.png" alt="Omarchy Mac — Omarchy themes, native on Mac." width="100%" />
+  <img src="assets/social/card.png" alt="Omarchy Themes for Mac — Omarchy themes, native on Mac." width="100%" />
 
-  <h1>Omarchy Mac</h1>
+  <h1>Omarchy Themes for Mac</h1>
 
   <p><strong>Omarchy themes, native on Mac.</strong></p>
 
   <p>
     <a href="https://github.com/crueber/apple-omarchy-themes/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/crueber/apple-omarchy-themes/ci.yml?branch=main&label=CI" alt="CI status" /></a>
     <a href="https://github.com/crueber/apple-omarchy-themes/releases/latest"><img src="https://img.shields.io/github/v/release/crueber/apple-omarchy-themes?label=Release" alt="Latest release" /></a>
-    <a href="https://crueber.github.io/apple-omarchy-themes/"><img src="https://img.shields.io/badge/Website-Omarchy%20Mac-eab869" alt="Marketing website" /></a>
+    <a href="https://crueber.github.io/apple-omarchy-themes/"><img src="https://img.shields.io/badge/Website-Omarchy%20Themes%20for%20Mac-eab869" alt="Marketing website" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6ec4c7" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/macOS-13%2B%20Universal-333844" alt="macOS 13 or later Universal" />
   </p>
@@ -21,10 +21,10 @@
   </p>
 </div>
 
-Omarchy has over **900 community-crafted themes** — including more than **240 animated wallpapers** with smooth ambient loops and intro reveal videos — but until now they were built only for Linux. **Omarchy Mac** brings the entire [themes.omarchy.org](https://themes.omarchy.org) catalog to macOS in a lightweight menu-bar app, letting you browse, preview, and try themes on your Mac with zero risk to your existing setup.
+Omarchy has over **900 community-crafted themes** — including more than **240 animated wallpapers** with smooth ambient loops and intro reveal videos — but until now they were built only for Linux. **Omarchy Themes for Mac** brings the entire [themes.omarchy.org](https://themes.omarchy.org) catalog to macOS in a lightweight menu-bar app, letting you browse, preview, and try themes on your Mac with zero risk to your existing setup.
 
 <p align="center">
-  <img src="assets/screenshots/explore.webp" alt="Omarchy Mac theme browser showing community themes with Video badges, palette swatches, search bar, hue dots, and Recently Updated sorting" width="100%" />
+  <img src="assets/screenshots/explore.webp" alt="Omarchy Themes for Mac theme browser showing community themes with Video badges, palette swatches, search bar, hue dots, and Recently Updated sorting" width="100%" />
 </p>
 
 ## Why You'll Love It
@@ -38,27 +38,27 @@ Omarchy has over **900 community-crafted themes** — including more than **240 
 
 ## Quick Start
 
-1. Download **`Omarchy-Mac-0.1.0-universal.dmg`** from [GitHub Releases](https://github.com/crueber/apple-omarchy-themes/releases/latest) (works on both Apple Silicon and Intel Macs, macOS 13+).
-2. Open the DMG and drag **Omarchy Mac** into **Applications**.
+1. Download **`Omarchy-Themes-for-Mac-0.2.0-universal.dmg`** from [GitHub Releases](https://github.com/crueber/apple-omarchy-themes/releases/latest) (works on both Apple Silicon and Intel Macs, macOS 13+).
+2. Open the DMG and drag **Omarchy Themes for Mac** into **Applications**.
 3. Pick any theme from the **Explore** tab and click **Apply**.
 
 ### First launch (self-signed build)
 
 > [!NOTE]
-> Omarchy Mac is currently **ad-hoc signed (self-signed)** and not notarized by Apple because I don't hold a paid Apple Developer account yet. macOS Gatekeeper will warn the first time you open it — this is expected for indie open-source builds.
+> Omarchy Themes for Mac is currently **ad-hoc signed (self-signed)** and not notarized by Apple because I don't hold a paid Apple Developer account yet. macOS Gatekeeper will warn the first time you open it — this is expected for indie open-source builds.
 
-- **macOS 15 Sequoia / macOS 26 Tahoe:** Double-click **Omarchy Mac** once, then open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
-- **macOS 14 Sonoma:** Right-click (Control-click) **Omarchy Mac.app** in Applications → **Open** → **Open**.
+- **macOS 15 Sequoia / macOS 26 Tahoe:** Double-click **Omarchy Themes for Mac** once, then open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
+- **macOS 14 Sonoma:** Right-click (Control-click) **Omarchy Themes for Mac.app** in Applications → **Open** → **Open**.
 - **Terminal (any macOS):**
   ```bash
-  xattr -dr com.apple.quarantine "/Applications/Omarchy Mac.app"
-  open "/Applications/Omarchy Mac.app"
+  xattr -dr com.apple.quarantine "/Applications/Omarchy Themes for Mac.app"
+  open "/Applications/Omarchy Themes for Mac.app"
   ```
 
 See [docs/OPERATIONS.md](docs/OPERATIONS.md) for checksum verification, menu-bar background launch (`--background`), reverting, and uninstalling.
 
 <p align="center">
-  <a href="https://github.com/crueber/apple-omarchy-themes/releases/latest"><strong>Download Omarchy Mac →</strong></a>
+  <a href="https://github.com/crueber/apple-omarchy-themes/releases/latest"><strong>Download Omarchy Themes for Mac →</strong></a>
 </p>
 
 ---
@@ -81,7 +81,7 @@ Development happens on Forgejo (`git.packden.us/crueber/apple-omarchy-themes`). 
 make dev      # Launch in Wails v3 dev mode
 make test     # Run Go -race tests (OS-aware)
 make check    # Full gate: fmt-check, lint, test, repo-check, product-check
-make package  # Build & ad-hoc sign bin/omarchy-mac.app
+make package  # Build & ad-hoc sign bin/omarchy-themes-for-mac.app
 make dmg      # Build Universal arm64 + x86_64 DMG, ZIP, and dist/SHA256SUMS
 ```
 

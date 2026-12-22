@@ -9,7 +9,7 @@ UNAME_S := $(shell uname -s)
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "  %-14s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-dev: ## Launch Omarchy Mac in Wails v3 dev mode
+dev: ## Launch Omarchy Themes for Mac in Wails v3 dev mode
 	wails3 dev -config ./build/config.yml
 
 fmt: ## Format Go source files
@@ -45,7 +45,7 @@ bench: ## Run benchmarks
 build: ## Build native binary and frontend dist
 	wails3 task build
 
-package: ## Build & ad-hoc sign bin/omarchy-mac.app
+package: ## Build & ad-hoc sign bin/omarchy-themes-for-mac.app
 	wails3 task package
 
 dmg: release ## Build Universal macOS DMG, ZIP, and SHA256SUMS
@@ -65,13 +65,13 @@ product-check: ## Verify static marketing site against PRODUCT-CHECKLIST.md
 check: fmt-check lint test repo-check product-check ## Run full local & CI quality gate
 
 api: ## Not applicable (local desktop app — see ADR 0001)
-	@echo "N/A: Omarchy Mac is a local desktop utility without a remote API."
+	@echo "N/A: Omarchy Themes for Mac is a local desktop utility without a remote API."
 
 mcp: ## Not applicable (local desktop app — see ADR 0001)
-	@echo "N/A: Omarchy Mac is a local desktop utility without an MCP server."
+	@echo "N/A: Omarchy Themes for Mac is a local desktop utility without an MCP server."
 
 cli: ## Not applicable (local desktop app — see ADR 0001)
-	@echo "N/A: Omarchy Mac is a local desktop utility (supports --background flag)."
+	@echo "N/A: Omarchy Themes for Mac is a local desktop utility (supports --background flag)."
 
 release: ## Build Universal macOS self-signed release artifacts in dist/
 	@VERSION="$(VERSION)" bash scripts/make-dmg.sh

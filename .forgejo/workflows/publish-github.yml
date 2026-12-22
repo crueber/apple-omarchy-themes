@@ -67,7 +67,7 @@ jobs:
 
       - name: Prepare optional release tag on Forgejo
         env:
-          FORGEJO_TAG_TOKEN: ${{ secrets.OMARCHY_MAC_TAG_TOKEN || secrets.TAG_TOKEN }}
+          FORGEJO_TAG_TOKEN: ${{ secrets.OMARCHY_THEMES_FOR_MAC_TAG_TOKEN || secrets.TAG_TOKEN }}
           FORGEJO_SERVER_URL: ${{ github.server_url }}
           FORGEJO_REPO: ${{ github.repository }}
           TARGET_REF: ${{ inputs.ref || github.event.inputs.ref || 'main' }}
@@ -84,7 +84,7 @@ jobs:
           new_tag="$(git tag --points-at HEAD 'v[0-9]*.[0-9]*.[0-9]*' | head -n 1 || true)"
           if [ "$before_sha" != "$after_sha" ] && [ -n "$new_tag" ]; then
             if [ -z "${FORGEJO_TAG_TOKEN:-}" ]; then
-              echo "ERROR: configure secrets.OMARCHY_MAC_TAG_TOKEN or push the tag locally." >&2
+              echo "ERROR: configure secrets.OMARCHY_THEMES_FOR_MAC_TAG_TOKEN or push the tag locally." >&2
               exit 1
             fi
             server_base="${FORGEJO_SERVER_URL%/}"

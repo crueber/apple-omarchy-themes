@@ -31,7 +31,7 @@ type trayRefreshFunc func()
 func (f trayRefreshFunc) RefreshTray() { f() }
 
 // localMediaMiddleware safely serves downloaded theme images and MP4 videos
-// from ~/Library/Application Support/OmarchyMac/themes/ with Range support
+// from ~/Library/Application Support/OmarchyThemesForMac/themes/ with Range support
 // and explicit MIME types (raw GitHub serves MP4s as octet-stream).
 func localMediaMiddleware(themesRoot string) application.Middleware {
 	absRoot, err := filepath.Abs(themesRoot)
@@ -119,7 +119,7 @@ func main() {
 
 	omarchySvc, err := service.New()
 	if err != nil {
-		log.Fatalf("initialize Omarchy Mac service: %v", err)
+		log.Fatalf("initialize Omarchy Themes for Mac service: %v", err)
 	}
 	dockService := dock.New()
 
@@ -145,7 +145,7 @@ func main() {
 		dockService.ShowAppIcon()
 		win := app.Window.NewWithOptions(application.WebviewWindowOptions{
 			Name:             "picker",
-			Title:            "Omarchy Mac",
+			Title:            "Omarchy Themes for Mac",
 			Width:            1180,
 			Height:           780,
 			MinWidth:         900,
@@ -181,7 +181,7 @@ func main() {
 	}
 
 	app = application.New(application.Options{
-		Name:        "Omarchy Mac",
+		Name:        "Omarchy Themes for Mac",
 		Description: "Browse and apply themes.omarchy.org themes and animated wallpapers on macOS",
 		Services: []application.Service{
 			application.NewService(omarchySvc),
@@ -206,7 +206,7 @@ func main() {
 	// Menu bar SystemTray (starts headless with zero resident WKWebView!).
 	tray := app.SystemTray.New()
 	tray.SetTemplateIcon(trayTemplatePNG)
-	tray.SetTooltip("Omarchy Mac")
+	tray.SetTooltip("Omarchy Themes for Mac")
 
 	menu := app.NewMenu()
 	statusItem := menu.Add("No active theme")
@@ -237,7 +237,7 @@ func main() {
 			_ = omarchySvc.RevertToOriginal()
 		}()
 	})
-	menu.Add("Quit Omarchy Mac").OnClick(func(ctx *application.Context) {
+	menu.Add("Quit Omarchy Themes for Mac").OnClick(func(ctx *application.Context) {
 		app.Quit()
 	})
 	tray.SetMenu(menu)

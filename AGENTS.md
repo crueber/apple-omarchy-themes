@@ -1,4 +1,4 @@
-# AGENTS.md — Omarchy Mac
+# AGENTS.md — Omarchy Themes for Mac
 
 This repository follows `crueber/AI-Instructions` (`REPO-BASELINE.md`).
 
@@ -20,7 +20,7 @@ Always drive workflows through `Makefile`:
 - `make repo-check` — `scripts/check-repo.sh`
 - `make product-check` — `scripts/check-product.sh`
 - `make check` — full gate (`fmt-check lint test repo-check product-check`)
-- `make package` — build & ad-hoc sign `bin/omarchy-mac.app`
+- `make package` — build & ad-hoc sign `bin/omarchy-themes-for-mac.app`
 - `make dmg` / `make release` — build Universal macOS `.dmg`, `.zip`, and `dist/SHA256SUMS`
 
 ## Hard Invariants

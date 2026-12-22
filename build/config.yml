@@ -5,13 +5,13 @@ version: '3'
 
 # This information is used to generate the build assets.
 info:
-  companyName: "Omarchy Mac" # The name of the company
-  productName: "Omarchy Mac" # The name of the application
-  productIdentifier: "us.packden.omarchy-mac" # The unique product identifier
+  companyName: "Omarchy Themes for Mac" # The name of the company
+  productName: "Omarchy Themes for Mac" # The name of the application
+  productIdentifier: "us.packden.omarchy-themes-for-mac" # The unique product identifier
   description: "Browse and apply themes.omarchy.org themes and animated wallpapers on macOS" # The application description
-  copyright: "(c) 2026, Omarchy Mac Contributors" # Copyright text
+  copyright: "(c) 2026, Omarchy Themes for Mac Contributors" # Copyright text
   comments: "Omarchy themes adapted for macOS" # Comments
-  version: "0.1.0" # The application version
+  version: "0.2.0" # The application version
   # cfBundleIconName: "appicon" # The macOS icon name in Assets.car icon bundles (optional)
   #                               # Should match the name of your .icon file without the extension
   #                               # If not set and Assets.car exists, defaults to "appicon"

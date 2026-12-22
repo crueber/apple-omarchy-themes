@@ -5,19 +5,19 @@
         <key>CFBundlePackageType</key>
             <string>APPL</string>
         <key>CFBundleName</key>
-            <string>Omarchy Mac</string>
+            <string>Omarchy Themes for Mac</string>
         <key>CFBundleDisplayName</key>
-            <string>Omarchy Mac</string>
+            <string>Omarchy Themes for Mac</string>
         <key>CFBundleExecutable</key>
-            <string>omarchy-mac</string>
+            <string>omarchy-themes-for-mac</string>
         <key>CFBundleIdentifier</key>
-            <string>us.packden.omarchy-mac</string>
+            <string>us.packden.omarchy-themes-for-mac</string>
         <key>CFBundleVersion</key>
-            <string>0.1.0</string>
+            <string>0.2.0</string>
         <key>CFBundleGetInfoString</key>
             <string>Browse and apply themes.omarchy.org themes and animated wallpapers on macOS</string>
         <key>CFBundleShortVersionString</key>
-            <string>0.1.0</string>
+            <string>0.2.0</string>
         <key>CFBundleIconFile</key>
             <string>icons</string>
         <key>LSMinimumSystemVersion</key>
@@ -27,8 +27,8 @@
         <key>NSHighResolutionCapable</key>
             <true/>
         <key>NSHumanReadableCopyright</key>
-            <string>© 2026 Omarchy Mac Contributors</string>
+            <string>© 2026 Omarchy Themes for Mac Contributors</string>
         <key>NSAppleEventsUsageDescription</key>
-            <string>Omarchy Mac only uses Automation as a fallback to toggle macOS Light/Dark Mode if the native appearance framework is unavailable.</string>
+            <string>Omarchy Themes for Mac only uses Automation as a fallback to toggle macOS Light/Dark Mode if the native appearance framework is unavailable.</string>
     </dict>
 </plist>

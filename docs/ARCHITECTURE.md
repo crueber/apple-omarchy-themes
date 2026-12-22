@@ -1,6 +1,6 @@
 # Architecture
 
-Omarchy Mac is a single-binary macOS desktop utility built with **Go**, **Wails v3**, **React + TypeScript**, and native **Objective-C** (`AppKit`, `AVFoundation`, `CoreGraphics`, `ServiceManagement`) compiled via CGo.
+Omarchy Themes for Mac is a single-binary macOS desktop utility built with **Go**, **Wails v3**, **React + TypeScript**, and native **Objective-C** (`AppKit`, `AVFoundation`, `CoreGraphics`, `ServiceManagement`) compiled via CGo.
 
 ## System Overview
 
@@ -12,7 +12,7 @@ internal/service (OmarchyService)
    ├── internal/catalog   ──► cdn.themes.omarchy.org/v1/catalog.json (SHA-256 cached)
    │                      ──► raw.githubusercontent.com/<owner>/<repo>/<commit>/...
    ├── internal/palette   ──► colors.toml / alacritty.toml → 25-key Palette + OKLab Mac Accent
-   ├── internal/state     ──► ~/Library/Application Support/OmarchyMac/{settings,active,original_mac_state}.json
+   ├── internal/state     ──► ~/Library/Application Support/OmarchyThemesForMac/{settings,active,original_mac_state}.json
    ├── internal/adapters  ──► macOS appearance/accent + non-destructive app theme files
    └── internal/macos     ──► CGo Objective-C engine (AppKit + AVFoundation + Quartz)
 ```
@@ -20,7 +20,7 @@ internal/service (OmarchyService)
 ## Key Design Choices
 
 ### 1. Tray-Only Startup & Lazy WebView Lifecycle
-Omarchy Mac runs as an `ActivationPolicyAccessory` menu-bar app. Launching with `--background` starts zero `WKWebView` instances so idle memory stays minimal. Opening the picker shows the Dock icon and creates a `WebviewWindow`; closing the picker truly destroys the window (freeing `WKWebView` memory) while the video wallpaper engine continues running in the native Objective-C layer.
+Omarchy Themes for Mac runs as an `ActivationPolicyAccessory` menu-bar app. Launching with `--background` starts zero `WKWebView` instances so idle memory stays minimal. Opening the picker shows the Dock icon and creates a `WebviewWindow`; closing the picker truly destroys the window (freeing `WKWebView` memory) while the video wallpaper engine continues running in the native Objective-C layer.
 
 ### 2. Zero-Flash 3-Layer Desktop Video Stack (`internal/macos/wallpaper_manager.m`)
 One borderless, click-through `NSWindow` is placed per `NSScreen` at `CGWindowLevelForKey(kCGDesktopIconWindowLevelKey) - 1` (or `kCGDesktopWindowLevelKey` when placed behind desktop widgets), using `CanJoinAllSpaces | Stationary | IgnoresCycle | FullScreenNone`.

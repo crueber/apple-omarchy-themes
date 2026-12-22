@@ -41,7 +41,7 @@ import {
   ThemeDetailResponse,
 } from "./types";
 
-const SORT_STORAGE_KEY = "omarchy_mac_sort_mode";
+const SORT_STORAGE_KEY = "omarchy_themes_for_mac_sort_mode";
 const VALID_SORT_MODES: SortMode[] = ["recent", "stars", "name", "installed"];
 
 function parseSortMode(raw: string | null | undefined): SortMode {
@@ -420,7 +420,7 @@ function App() {
             <span className="brand-mark">
               <span className="brand-mark-inner" />
             </span>
-            <span>Omarchy Mac</span>
+            <span>Omarchy Themes for Mac</span>
           </div>
         </div>
 

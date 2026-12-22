@@ -64,6 +64,13 @@ if [ -f build/darwin/Info.plist ] && [ -f Taskfile.yml ]; then
   [ "$app_name" = "$plist_exec" ] || fail "Info.plist CFBundleExecutable ($plist_exec) != Taskfile APP_NAME ($app_name)"
 fi
 
+# Prevent stale pre-rename strings from slipping back in
+if grep -rnI -E 'Omarchy Mac|omarchy-mac|OmarchyMac|omarchy_mac|Omarchy-Mac|OMARCHY_MAC' \
+  --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=bin --exclude-dir=dist --exclude-dir=.task --exclude-dir=bindings \
+  --exclude=CHANGELOG.md --exclude=check-repo.sh . | grep -v '^./site/changelog/index.html:' >/dev/null 2>&1; then
+  fail "stale 'Omarchy Mac' reference detected outside CHANGELOG.md"
+fi
+
 # Lightweight secret-pattern scan across tracked-style source files
 if grep -rnE '(ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA|OPENSSH|EC) PRIVATE KEY-----)' \
   --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=bin --exclude-dir=dist --exclude-dir=.task . >/dev/null 2>&1; then

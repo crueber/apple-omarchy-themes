@@ -84,14 +84,14 @@ def render_card(w, h, out_path):
     draw = ImageDraw.Draw(canvas)
     tx = ix + icon_sz + int(round(44 * scale))
 
-    f_title = load_font(int(round(78 * scale)), bold=True)
-    f_sub = load_font(int(round(36 * scale)), bold=False)
-    f_url = load_mono(int(round(28 * scale)))
+    f_title = load_font(int(round(52 * scale)), bold=True)
+    f_sub = load_font(int(round(32 * scale)), bold=False)
+    f_url = load_mono(int(round(26 * scale)))
 
     # Vertical block centered next to icon
-    draw.text((tx, int(round(205 * (h / 630.0)))), "Omarchy Mac", fill=(243, 245, 250, 255), font=f_title)
-    draw.text((tx + 2, int(round(304 * (h / 630.0)))), "Omarchy themes, native on Mac.", fill=(234, 184, 105, 255), font=f_sub)
-    draw.text((tx + 2, int(round(366 * (h / 630.0)))), "crueber.github.io/apple-omarchy-themes", fill=(166, 176, 196, 255), font=f_url)
+    draw.text((tx, int(round(218 * (h / 630.0)))), "Omarchy Themes for Mac", fill=(243, 245, 250, 255), font=f_title)
+    draw.text((tx + 2, int(round(298 * (h / 630.0)))), "900+ Omarchy themes, native on Mac.", fill=(234, 184, 105, 255), font=f_sub)
+    draw.text((tx + 2, int(round(358 * (h / 630.0)))), "crueber.github.io/apple-omarchy-themes", fill=(166, 176, 196, 255), font=f_url)
 
     # Color dots strip (accent triad)
     dots = [(234, 184, 105), (142, 193, 124), (110, 196, 199), (205, 152, 170)]

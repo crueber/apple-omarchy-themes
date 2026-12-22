@@ -10,8 +10,8 @@ import (
 )
 
 const (
-	ghosttyBeginMarker = "# BEGIN omarchy-mac"
-	ghosttyEndMarker   = "# END omarchy-mac"
+	ghosttyBeginMarker = "# BEGIN omarchy-themes-for-mac"
+	ghosttyEndMarker   = "# END omarchy-themes-for-mac"
 )
 
 // --- Ghostty ---
@@ -19,7 +19,7 @@ const (
 type ghosttyAdapter struct{}
 
 func (ghosttyAdapter) themePath(env *Env) string {
-	return filepath.Join(env.HomeDir, ".config", "ghostty", "themes", "omarchy-mac")
+	return filepath.Join(env.HomeDir, ".config", "ghostty", "themes", "omarchy-themes-for-mac")
 }
 
 func (ghosttyAdapter) configPath(env *Env) string {
@@ -41,7 +41,7 @@ func (ghosttyAdapter) Info(env *Env) AdapterInfo {
 		Installed:      installed,
 		LiveReload:     false,
 		DefaultEnabled: false,
-		SetupHint:      "theme = omarchy-mac",
+		SetupHint:      "theme = omarchy-themes-for-mac",
 		TargetPath:     shortHome(env, target),
 		Notes:          notes,
 	}
@@ -137,7 +137,7 @@ func upsertGhosttyManagedBlock(env *Env, cfgPath string) (string, error) {
 		}
 	}
 
-	block := ghosttyBeginMarker + "\ntheme = omarchy-mac\n" + ghosttyEndMarker + "\n"
+	block := ghosttyBeginMarker + "\ntheme = omarchy-themes-for-mac\n" + ghosttyEndMarker + "\n"
 	updated := replaceOrAppendManagedBlock(existing, ghosttyBeginMarker, ghosttyEndMarker, block)
 	if err := atomicWriteFile(cfgPath, []byte(updated), 0o644); err != nil {
 		return "", err
@@ -195,7 +195,7 @@ func removeManagedBlock(content, beginMarker, endMarker string) (string, bool) {
 type iterm2Adapter struct{}
 
 func (iterm2Adapter) targetPath(env *Env) string {
-	return filepath.Join(env.HomeDir, "Library", "Application Support", "iTerm2", "DynamicProfiles", "omarchy-mac.json")
+	return filepath.Join(env.HomeDir, "Library", "Application Support", "iTerm2", "DynamicProfiles", "omarchy-themes-for-mac.json")
 }
 
 func (iterm2Adapter) Info(env *Env) AdapterInfo {
@@ -209,7 +209,7 @@ func (iterm2Adapter) Info(env *Env) AdapterInfo {
 		Installed:      installed,
 		LiveReload:     true,
 		DefaultEnabled: false,
-		SetupHint:      `Select the "Omarchy Mac" profile in iTerm2 Settings -> Profiles`,
+		SetupHint:      `Select the "Omarchy Themes for Mac" profile in iTerm2 Settings -> Profiles`,
 		TargetPath:     shortHome(env, target),
 	}
 }
@@ -237,8 +237,8 @@ func (iterm2Adapter) Apply(env *Env, req ApplyRequest) (ApplyResult, error) {
 	selFG := firstNonEmpty(p.SelectionForeground, p.BrightForeground, p.Foreground)
 
 	profile := map[string]any{
-		"Name":                "Omarchy Mac",
-		"Guid":                "omarchy-mac-dynamic-profile",
+		"Name":                "Omarchy Themes for Mac",
+		"Guid":                "omarchy-themes-for-mac-dynamic-profile",
 		"Background Color":    itermColorDict(p.Background),
 		"Foreground Color":    itermColorDict(p.Foreground),
 		"Bold Color":          itermColorDict(p.BrightForeground),
@@ -279,7 +279,7 @@ func (iterm2Adapter) Revert(env *Env, ctx RevertContext) error {
 type alacrittyAdapter struct{}
 
 func (alacrittyAdapter) targetPath(env *Env) string {
-	return filepath.Join(env.HomeDir, ".config", "alacritty", "themes", "omarchy-mac.toml")
+	return filepath.Join(env.HomeDir, ".config", "alacritty", "themes", "omarchy-themes-for-mac.toml")
 }
 
 func (alacrittyAdapter) Info(env *Env) AdapterInfo {
@@ -293,7 +293,7 @@ func (alacrittyAdapter) Info(env *Env) AdapterInfo {
 		Installed:      installed,
 		LiveReload:     true,
 		DefaultEnabled: false,
-		SetupHint:      `import = ["~/.config/alacritty/themes/omarchy-mac.toml"]`,
+		SetupHint:      `import = ["~/.config/alacritty/themes/omarchy-themes-for-mac.toml"]`,
 		TargetPath:     shortHome(env, target),
 	}
 }
@@ -361,7 +361,7 @@ func (alacrittyAdapter) Revert(env *Env, ctx RevertContext) error {
 type kittyAdapter struct{}
 
 func (kittyAdapter) targetPath(env *Env) string {
-	return filepath.Join(env.HomeDir, ".config", "kitty", "omarchy-mac.conf")
+	return filepath.Join(env.HomeDir, ".config", "kitty", "omarchy-themes-for-mac.conf")
 }
 
 func (kittyAdapter) Info(env *Env) AdapterInfo {
@@ -375,7 +375,7 @@ func (kittyAdapter) Info(env *Env) AdapterInfo {
 		Installed:      installed,
 		LiveReload:     true,
 		DefaultEnabled: false,
-		SetupHint:      "include omarchy-mac.conf",
+		SetupHint:      "include omarchy-themes-for-mac.conf",
 		TargetPath:     shortHome(env, target),
 	}
 }
@@ -437,7 +437,7 @@ func (kittyAdapter) Revert(env *Env, ctx RevertContext) error {
 type weztermAdapter struct{}
 
 func (weztermAdapter) targetPath(env *Env) string {
-	return filepath.Join(env.HomeDir, ".config", "wezterm", "colors", "omarchy-mac.toml")
+	return filepath.Join(env.HomeDir, ".config", "wezterm", "colors", "omarchy-themes-for-mac.toml")
 }
 
 func (weztermAdapter) Info(env *Env) AdapterInfo {
@@ -451,7 +451,7 @@ func (weztermAdapter) Info(env *Env) AdapterInfo {
 		Installed:      installed,
 		LiveReload:     true,
 		DefaultEnabled: false,
-		SetupHint:      `config.color_scheme = "omarchy-mac"`,
+		SetupHint:      `config.color_scheme = "omarchy-themes-for-mac"`,
 		TargetPath:     shortHome(env, target),
 	}
 }

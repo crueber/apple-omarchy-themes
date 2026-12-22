@@ -13,7 +13,7 @@ func TestDefaultBaseDir(t *testing.T) {
 	if err != nil {
 		t.Fatalf("DefaultBaseDir failed: %v", err)
 	}
-	wantSuffix := filepath.Join("Library", "Application Support", "OmarchyMac")
+	wantSuffix := filepath.Join("Library", "Application Support", "OmarchyThemesForMac")
 	if !strings.HasSuffix(dir, wantSuffix) {
 		t.Fatalf("DefaultBaseDir()=%q, expected suffix %q", dir, wantSuffix)
 	}

@@ -2,51 +2,51 @@
 
 ## Installing on macOS
 
-1. Download `Omarchy-Mac-<version>-universal.dmg` from [GitHub Releases](https://github.com/crueber/apple-omarchy-themes/releases/latest) (supports both Apple Silicon and Intel Macs running macOS 13+).
+1. Download `Omarchy-Themes-for-Mac-<version>-universal.dmg` from [GitHub Releases](https://github.com/crueber/apple-omarchy-themes/releases/latest) (supports both Apple Silicon and Intel Macs running macOS 13+).
 2. (Optional) Verify the checksum:
    ```bash
    shasum -a 256 -c SHA256SUMS --ignore-missing
    ```
-3. Open the DMG and drag **Omarchy Mac.app** into **Applications**.
+3. Open the DMG and drag **Omarchy Themes for Mac.app** into **Applications**.
 
 ## First Launch & Gatekeeper (Self-Signed Build)
 
-Omarchy Mac releases are **ad-hoc signed (self-signed)** and not notarized by Apple (no paid Apple Developer account yet). macOS Gatekeeper will warn on first launch — this is expected.
+Omarchy Themes for Mac releases are **ad-hoc signed (self-signed)** and not notarized by Apple (no paid Apple Developer account yet). macOS Gatekeeper will warn on first launch — this is expected.
 
 Choose whichever method fits your macOS version:
 
 - **macOS 15 Sequoia / macOS 26 Tahoe (recommended):**
-  1. Double-click **Omarchy Mac** in Applications once (dismiss the warning).
+  1. Double-click **Omarchy Themes for Mac** in Applications once (dismiss the warning).
   2. Open **System Settings → Privacy & Security**.
-  3. Scroll down and click **Open Anyway** next to Omarchy Mac, then confirm.
+  3. Scroll down and click **Open Anyway** next to Omarchy Themes for Mac, then confirm.
 - **macOS 14 Sonoma:**
-  1. Control-click (right-click) **Omarchy Mac.app** in Applications.
+  1. Control-click (right-click) **Omarchy Themes for Mac.app** in Applications.
   2. Choose **Open**, then click **Open** in the confirmation dialog.
 - **Terminal (any macOS version):**
   ```bash
-  xattr -dr com.apple.quarantine "/Applications/Omarchy Mac.app"
-  open "/Applications/Omarchy Mac.app"
+  xattr -dr com.apple.quarantine "/Applications/Omarchy Themes for Mac.app"
+  open "/Applications/Omarchy Themes for Mac.app"
   ```
 
 ## Reverting & Uninstalling
 
-- **Revert your Mac's look:** Open **Omarchy Mac → Mac Adapters → Revert to Original Mac State** (or select **Revert to Original Mac State** from the menu-bar icon). This removes the video overlay and restores your captured original wallpapers, Light/Dark mode, Accent/Highlight colors, and backed-up editor themes.
+- **Revert your Mac's look:** Open **Omarchy Themes for Mac → Mac Adapters → Revert to Original Mac State** (or select **Revert to Original Mac State** from the menu-bar icon). This removes the video overlay and restores your captured original wallpapers, Light/Dark mode, Accent/Highlight colors, and backed-up editor themes.
 - **Clear cached downloads:** Use **Mac Adapters → Clear Unused** to free disk space from previously tried themes.
 - **Uninstall completely:**
   1. Revert to your original Mac state and disable **Launch at Login**.
-  2. Quit Omarchy Mac from the menu bar.
-  3. Move `/Applications/Omarchy Mac.app` to Trash.
+  2. Quit Omarchy Themes for Mac from the menu bar.
+  3. Move `/Applications/Omarchy Themes for Mac.app` to Trash.
   4. Optionally remove app state and generated exports:
      ```bash
-     rm -rf ~/Library/Application\ Support/OmarchyMac ~/.config/omarchy-mac
+     rm -rf ~/Library/Application\ Support/OmarchyThemesForMac ~/.config/omarchy-themes-for-mac
      ```
 
 ## Data Locations
 
 - App settings, active state, original snapshot, catalog cache & downloaded theme media:
-  `~/Library/Application Support/OmarchyMac/`
+  `~/Library/Application Support/OmarchyThemesForMac/`
 - Universal palette exports (always refreshed on theme apply):
-  `~/.config/omarchy-mac/{palette.json,colors.sh,current.json}`
+  `~/.config/omarchy-themes-for-mac/{palette.json,colors.sh,current.json}`
 
 ## Release & Mirror Runbook (Maintainers)
 

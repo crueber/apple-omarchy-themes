@@ -32,7 +32,7 @@ export interface PowerSettings {
 }
 
 /**
- * Settings holds persisted user preferences for OmarchyMac.
+ * Settings holds persisted user preferences for OmarchyThemesForMac.
  */
 export interface Settings {
     "wallpaper_mode": string;

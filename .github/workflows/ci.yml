@@ -79,4 +79,4 @@ jobs:
           MACOSX_DEPLOYMENT_TARGET: "13.0"
           CGO_CFLAGS: "-mmacosx-version-min=13.0"
           CGO_LDFLAGS: "-mmacosx-version-min=13.0"
-        run: go build -tags production -trimpath -o bin/omarchy-mac .
+        run: go build -tags production -trimpath -o bin/omarchy-themes-for-mac .

@@ -304,7 +304,7 @@ func TestGhosttyAdapter(t *testing.T) {
 		t.Fatalf("unexpected backup: %q err=%v", string(bakData), err)
 	}
 	wiredData, _ := os.ReadFile(cfgPath)
-	if !strings.Contains(string(wiredData), "# BEGIN omarchy-mac\ntheme = omarchy-mac\n# END omarchy-mac\n") {
+	if !strings.Contains(string(wiredData), "# BEGIN omarchy-themes-for-mac\ntheme = omarchy-themes-for-mac\n# END omarchy-themes-for-mac\n") {
 		t.Fatalf("missing managed block:\n%s", string(wiredData))
 	}
 	if len(h.cmds) != 1 || h.cmds[0].name != "pkill" || !reflect.DeepEqual(h.cmds[0].args, []string{"-USR2", "ghostty"}) {
@@ -377,7 +377,7 @@ func TestOtherTerminals(t *testing.T) {
 	if err := json.Unmarshal(raw, &doc); err != nil || len(doc.Profiles) != 1 {
 		t.Fatalf("invalid iTerm2 JSON: err=%v raw=%s", err, raw)
 	}
-	if doc.Profiles[0]["Guid"] != "omarchy-mac-dynamic-profile" {
+	if doc.Profiles[0]["Guid"] != "omarchy-themes-for-mac-dynamic-profile" {
 		t.Fatalf("unexpected GUID: %v", doc.Profiles[0]["Guid"])
 	}
 	bgDict, ok := doc.Profiles[0]["Background Color"].(map[string]any)
@@ -458,7 +458,7 @@ func TestJSONCUpdater(t *testing.T) {
   "terminal.integrated.fontFamily": "JetBrains Mono",
 }
 `)
-		out, prev, hadKey, err := updateJSONCStringProperty(src, "workbench.colorTheme", "Omarchy Mac")
+		out, prev, hadKey, err := updateJSONCStringProperty(src, "workbench.colorTheme", "Omarchy Themes for Mac")
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -470,7 +470,7 @@ func TestJSONCUpdater(t *testing.T) {
 			"// Line comment about font",
 			"/* Block comment\n     spanning lines */",
 			`"workbench.colorTheme": "DO NOT TOUCH"`,
-			`"workbench.colorTheme": "Omarchy Mac", // inline comment`,
+			`"workbench.colorTheme": "Omarchy Themes for Mac", // inline comment`,
 			`"terminal.integrated.fontFamily": "JetBrains Mono",`,
 		} {
 			if !strings.Contains(s, must) {
@@ -481,14 +481,14 @@ func TestJSONCUpdater(t *testing.T) {
 
 	t.Run("insert missing key without trailing comma preserves inline comment", func(t *testing.T) {
 		src := []byte("{\n  // comment\n  \"editor.tabSize\": 2 // inline\n}\n")
-		out, prev, hadKey, err := updateJSONCStringProperty(src, "workbench.colorTheme", "Omarchy Mac")
+		out, prev, hadKey, err := updateJSONCStringProperty(src, "workbench.colorTheme", "Omarchy Themes for Mac")
 		if err != nil {
 			t.Fatal(err)
 		}
 		if hadKey || prev != "" {
 			t.Fatalf("unexpected hadKey=%v prev=%q", hadKey, prev)
 		}
-		want := "{\n  // comment\n  \"editor.tabSize\": 2, // inline\n  \"workbench.colorTheme\": \"Omarchy Mac\"\n}\n"
+		want := "{\n  // comment\n  \"editor.tabSize\": 2, // inline\n  \"workbench.colorTheme\": \"Omarchy Themes for Mac\"\n}\n"
 		if string(out) != want {
 			t.Fatalf("got:\n%s\nwant:\n%s", out, want)
 		}
@@ -504,12 +504,12 @@ func TestJSONCUpdater(t *testing.T) {
 	})
 
 	t.Run("insert into empty input", func(t *testing.T) {
-		out, _, hadKey, err := updateJSONCStringProperty(nil, "workbench.colorTheme", "Omarchy Mac")
+		out, _, hadKey, err := updateJSONCStringProperty(nil, "workbench.colorTheme", "Omarchy Themes for Mac")
 		if err != nil || hadKey {
 			t.Fatalf("unexpected err=%v hadKey=%v", err, hadKey)
 		}
 		var m map[string]string
-		if err := json.Unmarshal(out, &m); err != nil || m["workbench.colorTheme"] != "Omarchy Mac" {
+		if err := json.Unmarshal(out, &m); err != nil || m["workbench.colorTheme"] != "Omarchy Themes for Mac" {
 			t.Fatalf("invalid output: err=%v out=%s", err, out)
 		}
 	})
@@ -562,7 +562,7 @@ func TestVSCodeAndCursorAdapters(t *testing.T) {
 			if err := json.Unmarshal(pkgBytes, &pkg); err != nil {
 				t.Fatalf("invalid package.json: %v", err)
 			}
-			themeBytes, err := os.ReadFile(filepath.Join(tc.ad.extDir(h.env), "themes", "omarchy-mac-color-theme.json"))
+			themeBytes, err := os.ReadFile(filepath.Join(tc.ad.extDir(h.env), "themes", "omarchy-themes-for-mac-color-theme.json"))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -573,7 +573,7 @@ func TestVSCodeAndCursorAdapters(t *testing.T) {
 
 			// Verify comment preserved and theme updated.
 			updated, _ := os.ReadFile(settingsPath)
-			if !strings.Contains(string(updated), "// my theme") || !strings.Contains(string(updated), `"workbench.colorTheme": "Omarchy Mac"`) {
+			if !strings.Contains(string(updated), "// my theme") || !strings.Contains(string(updated), `"workbench.colorTheme": "Omarchy Themes for Mac"`) {
 				t.Fatalf("unexpected updated settings:\n%s", updated)
 			}
 

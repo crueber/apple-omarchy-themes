@@ -8,13 +8,13 @@
         AllowPromptForPassword="false">
     </Settings>
     <Installer
-        Path="omarchy_mac"
+        Path="omarchy_themes_for_mac"
         Arguments=""
-        InstallLocation="C:\Program Files\My Company\Omarchy Mac">
+        InstallLocation="C:\Program Files\My Company\Omarchy Themes for Mac">
     </Installer>
     <PackageInformation
-        PackageName="Omarchy Mac"
-        PackageDisplayName="Omarchy Mac"
+        PackageName="Omarchy Themes for Mac"
+        PackageDisplayName="Omarchy Themes for Mac"
         PublisherName="CN=My Company"
         PublisherDisplayName="My Company"
         Version="0.1.0.0"
@@ -25,10 +25,10 @@
         </Capabilities>
         <Applications>
             <Application
-                Id="us.packden.omarchy-mac"
+                Id="us.packden.omarchy-themes-for-mac"
                 Description="Browse and apply themes.omarchy.org themes and animated wallpapers on macOS"
-                DisplayName="Omarchy Mac"
-                ExecutableName="omarchy_mac"
+                DisplayName="Omarchy Themes for Mac"
+                ExecutableName="omarchy_themes_for_mac"
                 EntryPoint="Windows.FullTrustApplication">
                 
             </Application>
@@ -41,13 +41,13 @@
         </Dependencies>
         <Properties>
             <Framework>false</Framework>
-            <DisplayName>Omarchy Mac</DisplayName>
+            <DisplayName>Omarchy Themes for Mac</DisplayName>
             <PublisherDisplayName>My Company</PublisherDisplayName>
             <Description>Browse and apply themes.omarchy.org themes and animated wallpapers on macOS</Description>
             <Logo>Assets\AppIcon.png</Logo>
         </Properties>
     </PackageInformation>
-    <SaveLocation PackagePath="omarchy_mac.msix" />
+    <SaveLocation PackagePath="omarchy_themes_for_mac.msix" />
     <PackageIntegrity>
         <CertificatePath></CertificatePath>
     </PackageIntegrity>

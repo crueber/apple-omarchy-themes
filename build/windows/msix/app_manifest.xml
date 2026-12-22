@@ -8,13 +8,13 @@
   IgnorableNamespaces="uap3">
   
   <Identity 
-    Name="us.packden.omarchy-mac"
+    Name="us.packden.omarchy-themes-for-mac"
     Publisher="CN=My Company"
     Version="0.1.0.0"
     ProcessorArchitecture="arm64" />
   
   <Properties>
-    <DisplayName>Omarchy Mac</DisplayName>
+    <DisplayName>Omarchy Themes for Mac</DisplayName>
     <PublisherDisplayName>My Company</PublisherDisplayName>
     <Description>Browse and apply themes.omarchy.org themes and animated wallpapers on macOS</Description>
     <Logo>Assets\StoreLogo.png</Logo>
@@ -29,9 +29,9 @@
   </Resources>
   
   <Applications>
-    <Application Id="us.packden.omarchy-mac" Executable="omarchy_mac" EntryPoint="Windows.FullTrustApplication">
+    <Application Id="us.packden.omarchy-themes-for-mac" Executable="omarchy_themes_for_mac" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="Omarchy Mac"
+        DisplayName="Omarchy Themes for Mac"
         Description="Browse and apply themes.omarchy.org themes and animated wallpapers on macOS"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
@@ -41,7 +41,7 @@
       </uap:VisualElements>
       
       <Extensions>
-        <desktop:Extension Category="windows.fullTrustProcess" Executable="omarchy_mac" />
+        <desktop:Extension Category="windows.fullTrustProcess" Executable="omarchy_themes_for_mac" />
         
         
       </Extensions>

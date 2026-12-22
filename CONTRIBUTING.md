@@ -1,4 +1,4 @@
-# Contributing to Omarchy Mac
+# Contributing to Omarchy Themes for Mac
 
 Development happens on Forgejo (`git.packden.us/crueber/apple-omarchy-themes`). The public GitHub repository (`github.com/crueber/apple-omarchy-themes`) is a read-only mirror for releases, issues, and the documentation/marketing site.
 
@@ -20,7 +20,7 @@ All participants are expected to follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 make dev      # Launch in Wails dev mode
 make test     # Run Go race tests (and frontend checks on Linux)
 make check    # Full gate: fmt-check, lint, test, repo-check, product-check
-make package  # Build & ad-hoc sign bin/omarchy-mac.app
+make package  # Build & ad-hoc sign bin/omarchy-themes-for-mac.app
 make dmg      # Build Universal (arm64 + x86_64) DMG, ZIP, and SHA256SUMS
 ```
 

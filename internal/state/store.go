@@ -24,13 +24,13 @@ const (
 	maxCooldownSeconds     = 60
 )
 
-// DefaultBaseDir returns ~/Library/Application Support/OmarchyMac.
+// DefaultBaseDir returns ~/Library/Application Support/OmarchyThemesForMac.
 func DefaultBaseDir() (string, error) {
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return "", fmt.Errorf("resolve home dir: %w", err)
 	}
-	return filepath.Join(home, "Library", "Application Support", "OmarchyMac"), nil
+	return filepath.Join(home, "Library", "Application Support", "OmarchyThemesForMac"), nil
 }
 
 // TriggerSettings controls when animated wallpaper playback triggers.
@@ -57,7 +57,7 @@ type DisplaySettings struct {
 	BehindWidgets bool `json:"behind_widgets"`
 }
 
-// Settings holds persisted user preferences for OmarchyMac.
+// Settings holds persisted user preferences for OmarchyThemesForMac.
 type Settings struct {
 	WallpaperMode  string                       `json:"wallpaper_mode"`
 	SortMode       string                       `json:"sort_mode"`

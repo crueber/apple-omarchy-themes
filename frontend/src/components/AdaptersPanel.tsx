@@ -119,7 +119,7 @@ export const AdaptersPanel: React.FC<AdaptersPanelProps> = ({
             <div className="setting-text">
               <span className="setting-title">Launch at Login</span>
               <span className="setting-desc">
-                Start Omarchy Mac in the menu bar via macOS Login Items.
+                Start Omarchy Themes for Mac in the menu bar via macOS Login Items.
               </span>
             </div>
             <Toggle
@@ -257,7 +257,7 @@ export const AdaptersPanel: React.FC<AdaptersPanelProps> = ({
           <div>
             <h2>Universal Palette Export</h2>
             <p className="card-subtitle">
-              Every theme apply also writes <code>~/.config/omarchy-mac/palette.json</code>,{" "}
+              Every theme apply also writes <code>~/.config/omarchy-themes-for-mac/palette.json</code>,{" "}
               <code>colors.sh</code> (with <code>FZF_DEFAULT_OPTS</code>), and{" "}
               <code>current.json</code> for your own scripts.
             </p>

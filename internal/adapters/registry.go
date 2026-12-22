@@ -209,7 +209,7 @@ func (r *Registry) ApplySelected(enabled map[string]bool, opts map[string]map[st
 
 	expRes := ApplyResult{
 		ID:          "universal-exports",
-		WrittenPath: shortHome(r.env, filepath.Join(r.env.HomeDir, ".config", "omarchy-mac")),
+		WrittenPath: shortHome(r.env, filepath.Join(r.env.HomeDir, ".config", "omarchy-themes-for-mac")),
 	}
 	if err := r.WriteUniversalExports(req); err != nil {
 		expRes.Applied = false
@@ -248,7 +248,7 @@ func (r *Registry) RevertAll(enabled map[string]bool, opts map[string]map[string
 }
 
 // WriteUniversalExports writes palette.json, colors.sh, and current.json under
-// ~/.config/omarchy-mac/.
+// ~/.config/omarchy-themes-for-mac/.
 func (r *Registry) WriteUniversalExports(req ApplyRequest) error {
 	return writeUniversalExports(r.env, req)
 }

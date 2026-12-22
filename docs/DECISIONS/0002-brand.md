@@ -5,7 +5,7 @@
 
 ## Context
 
-Omarchy Mac needs a cohesive macOS app icon, vector master mark, social preview card, and marketing site palette that feels native to macOS while expressing the idea of refracting one theme palette across wallpapers and apps.
+Omarchy Themes for Mac needs a cohesive macOS app icon, vector master mark, social preview card, and marketing site palette that feels native to macOS while expressing the idea of refracting one theme palette across wallpapers and apps.
 
 ## Decision
 

@@ -18,7 +18,7 @@ We want a lightweight, universal macOS app that lets any Mac user browse all ~91
 3. **Bounds-only Quartz desktop reveal detection:**
    - Reads only `kCGWindowBounds`, `kCGWindowLayer`, `kCGWindowOwnerPID`, and `kCGWindowAlpha` — avoiding `kCGWindowName` and any Screen Recording permission prompt.
 4. **No remote accounts / OIDC / MCP surface (baseline exception):**
-   - Omarchy Mac is a local, single-user desktop utility with zero accounts, backend servers, or remote user data. Accordingly, OIDC sign-in and remote API/MCP surfaces from `REPO-BASELINE.md` §14–§15 do not apply.
+   - Omarchy Themes for Mac is a local, single-user desktop utility with zero accounts, backend servers, or remote user data. Accordingly, OIDC sign-in and remote API/MCP surfaces from `REPO-BASELINE.md` §14–§15 do not apply.
 
 ## Consequences
 

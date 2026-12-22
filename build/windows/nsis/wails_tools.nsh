@@ -11,7 +11,7 @@
     !define INFO_COMPANYNAME "My Company"
 !endif
 !ifndef INFO_PRODUCTNAME
-    !define INFO_PRODUCTNAME "Omarchy Mac"
+    !define INFO_PRODUCTNAME "Omarchy Themes for Mac"
 !endif
 !ifndef INFO_PRODUCTVERSION
     !define INFO_PRODUCTVERSION "0.1.0"

@@ -1,4 +1,4 @@
-# Product Checklist — Omarchy Mac Marketing Site (`site/`)
+# Product Checklist — Omarchy Themes for Mac Marketing Site (`site/`)
 
 Applies to the public static marketing site at `https://crueber.github.io/apple-omarchy-themes/`. Verified automatically by `make product-check` (`scripts/check-product.sh`).
 

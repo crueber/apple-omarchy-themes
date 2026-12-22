@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag to build and publish (e.g. v0.1.0)"
+        description: "Tag to build and publish (e.g. v0.2.0)"
         type: string
         required: true
 
@@ -76,10 +76,10 @@ jobs:
           ### First launch on macOS (self-signed build)
           This build is **ad-hoc signed (self-signed)** without Apple notarization:
           - **macOS 15 Sequoia / 26 Tahoe:** Open once → **System Settings → Privacy & Security** → **Open Anyway**.
-          - **macOS 14 Sonoma:** Right-click `Omarchy Mac.app` → **Open** → **Open**.
-          - **Terminal:** `xattr -dr com.apple.quarantine "/Applications/Omarchy Mac.app"`
+          - **macOS 14 Sonoma:** Right-click `Omarchy Themes for Mac.app` → **Open** → **Open**.
+          - **Terminal:** `xattr -dr com.apple.quarantine "/Applications/Omarchy Themes for Mac.app"`
           EOF
 
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --draft --verify-tag --title "Omarchy Mac $TAG" --notes-file "$NOTES_FILE"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --draft --verify-tag --title "Omarchy Themes for Mac $TAG" --notes-file "$NOTES_FILE"
           gh release upload "$TAG" dist/* --clobber
           gh release edit "$TAG" --draft=false --latest

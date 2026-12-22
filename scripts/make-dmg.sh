@@ -2,17 +2,17 @@
 set -euo pipefail
 
 # Builds a Universal (arm64 + x86_64) ad-hoc signed macOS .app, .dmg, .zip, and SHA256SUMS.
-APP_DISPLAY="Omarchy Mac"
-BIN_NAME="omarchy-mac"
-VERSION="${VERSION:-0.1.0}"
+APP_DISPLAY="Omarchy Themes for Mac"
+BIN_NAME="omarchy-themes-for-mac"
+VERSION="${VERSION:-0.2.0}"
 CLEAN_VER="${VERSION#v}"
 APP_DIR="dist/${APP_DISPLAY}.app"
-DMG_NAME="Omarchy-Mac-${CLEAN_VER}-universal.dmg"
-ZIP_NAME="Omarchy-Mac-${CLEAN_VER}-universal.zip"
+DMG_NAME="Omarchy-Themes-for-Mac-${CLEAN_VER}-universal.dmg"
+ZIP_NAME="Omarchy-Themes-for-Mac-${CLEAN_VER}-universal.zip"
 DMG_PATH="dist/${DMG_NAME}"
 ZIP_PATH="dist/${ZIP_NAME}"
 
-rm -rf dist bin/omarchy-mac-arm64 bin/omarchy-mac-amd64 bin/omarchy-mac-universal
+rm -rf dist bin/omarchy-themes-for-mac-arm64 bin/omarchy-themes-for-mac-amd64 bin/omarchy-themes-for-mac-universal
 mkdir -p dist bin
 
 echo "==> Building frontend & bindings..."
@@ -28,15 +28,15 @@ export CGO_LDFLAGS="-mmacosx-version-min=13.0"
 export CGO_ENABLED=1
 export GOOS=darwin
 
-GOARCH=arm64 go build -tags production -trimpath -buildvcs=false -ldflags="-w -s" -o bin/omarchy-mac-arm64 .
-GOARCH=amd64 go build -tags production -trimpath -buildvcs=false -ldflags="-w -s" -o bin/omarchy-mac-amd64 .
+GOARCH=arm64 go build -tags production -trimpath -buildvcs=false -ldflags="-w -s" -o bin/omarchy-themes-for-mac-arm64 .
+GOARCH=amd64 go build -tags production -trimpath -buildvcs=false -ldflags="-w -s" -o bin/omarchy-themes-for-mac-amd64 .
 
-lipo -create -output bin/omarchy-mac-universal bin/omarchy-mac-arm64 bin/omarchy-mac-amd64
-lipo -info bin/omarchy-mac-universal
+lipo -create -output bin/omarchy-themes-for-mac-universal bin/omarchy-themes-for-mac-arm64 bin/omarchy-themes-for-mac-amd64
+lipo -info bin/omarchy-themes-for-mac-universal
 
 echo "==> Assembling ${APP_DIR}..."
 mkdir -p "${APP_DIR}/Contents/MacOS" "${APP_DIR}/Contents/Resources"
-cp bin/omarchy-mac-universal "${APP_DIR}/Contents/MacOS/${BIN_NAME}"
+cp bin/omarchy-themes-for-mac-universal "${APP_DIR}/Contents/MacOS/${BIN_NAME}"
 chmod +x "${APP_DIR}/Contents/MacOS/${BIN_NAME}"
 cp build/darwin/icons.icns "${APP_DIR}/Contents/Resources/icons.icns"
 cp build/darwin/Info.plist "${APP_DIR}/Contents/Info.plist"
