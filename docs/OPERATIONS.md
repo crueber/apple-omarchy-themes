@@ -62,5 +62,5 @@ Omarchy Themes for Mac checks [GitHub Releases](https://github.com/crueber/apple
 1. Ensure `main` on Forgejo (`git.packden.us/crueber/apple-omarchy-themes`) passes CI (`ci.yml`).
 2. Update `CHANGELOG.md` and tag `vX.Y.Z` on Forgejo (or dispatch `publish-github.yml` with `bump=patch|minor|major`).
 3. Forgejo's `.forgejo/workflows/publish-github.yml` runs `make repo-check && make product-check` and mirrors `main` + tags to `github.com/crueber/apple-omarchy-themes`.
-4. On GitHub, pushing a `v*` tag triggers `.github/workflows/release.yml` (`macos-latest`), which builds a Universal (`arm64` + `x86_64`) self-signed `.dmg`, `.zip`, and `SHA256SUMS`, verifies checksums, and publishes from draft.
+4. On GitHub, pushing a `v*` tag triggers `.github/workflows/release.yml` (`ubuntu-latest`), which cross-compiles a Universal (`arm64` + `x86_64`) self-signed `.dmg`, `.zip`, and `SHA256SUMS` using Zig + the macOS SDK and Wails v3 pure-Go signing/DMG tools, verifies checksums, and publishes from draft.
 5. `.github/workflows/pages.yml` automatically deploys `site/` to `https://crueber.github.io/apple-omarchy-themes/`.

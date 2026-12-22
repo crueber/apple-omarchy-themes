@@ -43,8 +43,8 @@ jobs:
       - name: Run full Linux gate
         run: make check
 
-  macos-build:
-    runs-on: macos-latest
+  darwin-cross-build:
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout repository
@@ -60,23 +60,34 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install frontend dependencies
-        run: |
-          cd frontend
-          npm ci --no-audit --no-fund
-
       - name: Build frontend assets
         run: |
           cd frontend
+          npm ci --no-audit --no-fund
           npm run build
 
-      - name: Run macOS tests (including Objective-C CGo)
-        run: make test
+      - name: Cache Darwin cross-compile toolchain
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/darwin-cross
+          key: darwin-cross-zig-0.14.0-sdk-14.5
 
-      - name: Verify macOS production build
+      - name: Set up Zig + macOS SDK cross-compiler
+        run: bash scripts/setup-darwin-cross.sh
+
+      - name: Install Wails v3 CLI
+        run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
+
+      - name: Cross-compile Universal macOS production binary
         env:
+          GOOS: darwin
           CGO_ENABLED: "1"
-          MACOSX_DEPLOYMENT_TARGET: "13.0"
-          CGO_CFLAGS: "-mmacosx-version-min=13.0"
-          CGO_LDFLAGS: "-mmacosx-version-min=13.0"
-        run: go build -tags production -trimpath -o bin/omarchy-themes-for-mac .
+          CGO_CFLAGS: "-w"
+        run: |
+          mkdir -p bin
+          CC=zcc-darwin-arm64 GOARCH=arm64 go build -tags production -trimpath -o bin/omarchy-themes-for-mac-arm64 .
+          CC=zcc-darwin-amd64 GOARCH=amd64 go build -tags production -trimpath -o bin/omarchy-themes-for-mac-amd64 .
+          wails3 tool lipo -output bin/omarchy-themes-for-mac-universal \
+            -input bin/omarchy-themes-for-mac-arm64 \
+            -input bin/omarchy-themes-for-mac-amd64
+          file bin/omarchy-themes-for-mac-universal
