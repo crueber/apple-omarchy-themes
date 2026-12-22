@@ -18,6 +18,7 @@ import (
 
 	"git.packden.us/crueber/apple-omarchy-themes/internal/macos"
 	"git.packden.us/crueber/apple-omarchy-themes/internal/service"
+	"git.packden.us/crueber/apple-omarchy-themes/internal/updater"
 )
 
 //go:embed all:frontend/dist
@@ -114,6 +115,8 @@ func localMediaMiddleware(themesRoot string) application.Middleware {
 }
 
 func main() {
+	updater.HandleHelperMode()
+
 	background := flag.Bool("background", false, "Start silently in the menu bar without opening the theme picker window")
 	flag.Parse()
 
@@ -196,6 +199,7 @@ func main() {
 			ApplicationShouldTerminateAfterLastWindowClosed: false,
 		},
 		OnShutdown: func() {
+			omarchySvc.StopUpdateScheduler()
 			omarchySvc.StopEngineListener()
 			macos.Shutdown()
 		},
@@ -231,6 +235,17 @@ func main() {
 		_, _ = omarchySvc.TogglePause()
 	})
 	menu.AddSeparator()
+	updateItem := menu.Add("Check for Updates...")
+	updateItem.OnClick(func(ctx *application.Context) {
+		openPickerWindow()
+		app.Event.Emit("ui:open-updates", true)
+		st := omarchySvc.GetUpdateStatus()
+		if st.State == "idle" || st.State == "up_to_date" || st.State == "error" {
+			go func() {
+				_, _ = omarchySvc.CheckForUpdates(true)
+			}()
+		}
+	})
 	revertItem := menu.Add("Revert to Original Mac State")
 	revertItem.OnClick(func(ctx *application.Context) {
 		go func() {
@@ -267,6 +282,21 @@ func main() {
 			}
 		}
 		revertItem.SetEnabled(omarchySvc.GetLiveStatus().HasOriginalState)
+		up := omarchySvc.GetUpdateStatus()
+		switch {
+		case up.State == "available" && up.LatestVersion != "":
+			updateItem.SetLabel("Update Available (v" + up.LatestVersion + ")...")
+			updateItem.SetEnabled(true)
+		case up.State == "downloading" || up.State == "verifying" || up.State == "installing" || up.State == "restarting":
+			updateItem.SetLabel("Updating to v" + up.LatestVersion + "...")
+			updateItem.SetEnabled(false)
+		case up.State == "checking":
+			updateItem.SetLabel("Checking for Updates...")
+			updateItem.SetEnabled(false)
+		default:
+			updateItem.SetLabel("Check for Updates...")
+			updateItem.SetEnabled(true)
+		}
 		menu.Update()
 	}
 
@@ -276,6 +306,7 @@ func main() {
 	app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(event *application.ApplicationEvent) {
 		macos.Init()
 		omarchySvc.StartEngineListener()
+		omarchySvc.StartUpdateScheduler()
 		go omarchySvc.RestoreActiveOnLaunch()
 		if !*background {
 			openPickerWindow()

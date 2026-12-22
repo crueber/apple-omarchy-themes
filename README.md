@@ -35,10 +35,11 @@ Omarchy has over **900 community-crafted themes** — including more than **240 
 - **Private by design** — Desktop reveal detection reads only window bounds and layers — never window titles, never pixels, and **never triggers a Screen Recording prompt**.
 - **Optional Mac & app styling** — Match macOS Light/Dark mode, Accent & Highlight colors, and popular apps (Ghostty, iTerm2, Alacritty, Kitty, WezTerm, VS Code, Cursor, Zed, Neovim, btop, tmux, Obsidian, Starship, JankyBorders, SketchyBar). Symlinked dotfiles are never overwritten.
 - **Try without worry** — Captures your original Mac setup before the first theme apply so **Revert to Original Mac State** puts your wallpapers, appearance, and backed-up editor themes right back where they were.
+- **Stay up to date automatically** — Checks GitHub Releases once a day, verifies `SHA256SUMS` and the macOS bundle signature before installing, and lets you skip or check manually anytime from the menu bar or **Mac Adapters → Software Updates**.
 
 ## Quick Start
 
-1. Download **`Omarchy-Themes-for-Mac-0.2.0-universal.dmg`** from [GitHub Releases](https://github.com/crueber/apple-omarchy-themes/releases/latest) (works on both Apple Silicon and Intel Macs, macOS 13+).
+1. Download **`Omarchy-Themes-for-Mac-0.3.0-universal.dmg`** from [GitHub Releases](https://github.com/crueber/apple-omarchy-themes/releases/latest) (works on both Apple Silicon and Intel Macs, macOS 13+).
 2. Open the DMG and drag **Omarchy Themes for Mac** into **Applications**.
 3. Pick any theme from the **Explore** tab and click **Apply**.
 
@@ -94,6 +95,8 @@ internal/palette/        colors.toml / alacritty.toml resolver & OKLab macOS Acc
 internal/macos/          CGo Objective-C engine (AVFoundation, Quartz coverage, SkyLight, SMAppService)
 internal/adapters/       Symlink-safe macOS system & developer app adapters + revert logic
 internal/state/          Settings, active state, and capture-once OriginalMacState store
+internal/updater/        Daily GitHub Releases checker, SHA-256 verifier, zip extractor & swap helper
+internal/version/        Single-source app version (injected via ldflags on release builds)
 internal/service/        Wails-bound OmarchyService API
 frontend/                React + TypeScript + Vite picker UI (committed Wails bindings)
 site/                    Zero-framework static marketing site for GitHub Pages

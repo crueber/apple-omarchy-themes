@@ -4,7 +4,7 @@ set -euo pipefail
 # Builds a Universal (arm64 + x86_64) ad-hoc signed macOS .app, .dmg, .zip, and SHA256SUMS.
 APP_DISPLAY="Omarchy Themes for Mac"
 BIN_NAME="omarchy-themes-for-mac"
-VERSION="${VERSION:-0.2.0}"
+VERSION="${VERSION:-0.3.0}"
 CLEAN_VER="${VERSION#v}"
 APP_DIR="dist/${APP_DISPLAY}.app"
 DMG_NAME="Omarchy-Themes-for-Mac-${CLEAN_VER}-universal.dmg"
@@ -28,8 +28,8 @@ export CGO_LDFLAGS="-mmacosx-version-min=13.0"
 export CGO_ENABLED=1
 export GOOS=darwin
 
-GOARCH=arm64 go build -tags production -trimpath -buildvcs=false -ldflags="-w -s" -o bin/omarchy-themes-for-mac-arm64 .
-GOARCH=amd64 go build -tags production -trimpath -buildvcs=false -ldflags="-w -s" -o bin/omarchy-themes-for-mac-amd64 .
+GOARCH=arm64 go build -tags production -trimpath -buildvcs=false -ldflags="-w -s -X git.packden.us/crueber/apple-omarchy-themes/internal/version.Version=${CLEAN_VER}" -o bin/omarchy-themes-for-mac-arm64 .
+GOARCH=amd64 go build -tags production -trimpath -buildvcs=false -ldflags="-w -s -X git.packden.us/crueber/apple-omarchy-themes/internal/version.Version=${CLEAN_VER}" -o bin/omarchy-themes-for-mac-amd64 .
 
 lipo -create -output bin/omarchy-themes-for-mac-universal bin/omarchy-themes-for-mac-arm64 bin/omarchy-themes-for-mac-amd64
 lipo -info bin/omarchy-themes-for-mac-universal

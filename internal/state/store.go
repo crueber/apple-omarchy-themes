@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"time"
 )
@@ -57,6 +58,13 @@ type DisplaySettings struct {
 	BehindWidgets bool `json:"behind_widgets"`
 }
 
+// UpdateSettings holds auto-updater preferences and persisted check metadata.
+type UpdateSettings struct {
+	AutoCheck      bool   `json:"auto_check"`
+	LastCheckedAt  string `json:"last_checked_at"`
+	SkippedVersion string `json:"skipped_version"`
+}
+
 // Settings holds persisted user preferences for OmarchyThemesForMac.
 type Settings struct {
 	WallpaperMode  string                       `json:"wallpaper_mode"`
@@ -67,6 +75,7 @@ type Settings struct {
 	Adapters       map[string]bool              `json:"adapters"`
 	AdapterOptions map[string]map[string]string `json:"adapter_options"`
 	LaunchAtLogin  bool                         `json:"launch_at_login"`
+	Updates        UpdateSettings               `json:"updates"`
 }
 
 // DefaultSettings returns the default user settings with non-nil maps.
@@ -98,6 +107,9 @@ func DefaultSettings() Settings {
 		},
 		AdapterOptions: map[string]map[string]string{},
 		LaunchAtLogin:  false,
+		Updates: UpdateSettings{
+			AutoCheck: true,
+		},
 	}
 }
 
@@ -217,14 +229,52 @@ func (s *Store) GetSettings() Settings {
 }
 
 // SaveSettings normalizes and persists settings atomically.
+// A stale UI save with an empty or older Updates.LastCheckedAt will not roll
+// back a newer persisted check timestamp.
 func (s *Store) SaveSettings(cfg Settings) error {
 	normalized := normalizeSettings(cfg)
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if cur := s.settings.Updates.LastCheckedAt; cur != "" {
+		if curTime, err := time.Parse(time.RFC3339, cur); err == nil {
+			incoming := normalized.Updates.LastCheckedAt
+			if incoming == "" {
+				normalized.Updates.LastCheckedAt = cur
+			} else if inTime, err := time.Parse(time.RFC3339, incoming); err == nil && inTime.Before(curTime) {
+				normalized.Updates.LastCheckedAt = cur
+			}
+		}
+	}
 	if err := writeJSONAtomic(s.settingsPath(), normalized); err != nil {
 		return err
 	}
 	s.settings = normalized
+	return nil
+}
+
+// RecordUpdateCheck atomically persists the timestamp of the latest successful update check.
+func (s *Store) RecordUpdateCheck(t time.Time) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	next := cloneSettings(s.settings)
+	next.Updates.LastCheckedAt = t.UTC().Format(time.RFC3339)
+	if err := writeJSONAtomic(s.settingsPath(), next); err != nil {
+		return err
+	}
+	s.settings = next
+	return nil
+}
+
+// SetSkippedUpdateVersion atomically persists the user's skipped update version (without leading "v").
+func (s *Store) SetSkippedUpdateVersion(ver string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	next := cloneSettings(s.settings)
+	next.Updates.SkippedVersion = strings.TrimPrefix(strings.TrimSpace(ver), "v")
+	if err := writeJSONAtomic(s.settingsPath(), next); err != nil {
+		return err
+	}
+	s.settings = next
 	return nil
 }
 

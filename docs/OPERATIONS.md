@@ -28,6 +28,15 @@ Choose whichever method fits your macOS version:
   open "/Applications/Omarchy Themes for Mac.app"
   ```
 
+## Automatic Updates
+
+Omarchy Themes for Mac checks [GitHub Releases](https://github.com/crueber/apple-omarchy-themes/releases/latest) **once every 24 hours** when **Check Automatically (Daily)** is enabled (on by default):
+
+- **Manual check:** Choose **Check for Updates...** from the menu-bar icon, or click **Check Now** under **Mac Adapters → Software Updates**.
+- **Integrity verification:** Before replacing the app, updates must pass HTTPS download, fail-closed `SHA256SUMS` verification, strict bundle extraction (`__MACOSX/` ignored), bundle ID verification, and `codesign --verify --deep --strict` validation. If swapping or relaunching fails, the previous `.app` bundle is restored automatically.
+- **Skipping a release:** Click **Skip** on the update banner to suppress daily prompts for that version; click **Reset** in **Software Updates** to re-enable prompts.
+- **Read-only or dev locations:** When running directly from a mounted DMG or another non-writable folder (or outside a `.app` bundle), the app links you to GitHub Releases instead of attempting an in-place swap.
+
 ## Reverting & Uninstalling
 
 - **Revert your Mac's look:** Open **Omarchy Themes for Mac → Mac Adapters → Revert to Original Mac State** (or select **Revert to Original Mac State** from the menu-bar icon). This removes the video overlay and restores your captured original wallpapers, Light/Dark mode, Accent/Highlight colors, and backed-up editor themes.

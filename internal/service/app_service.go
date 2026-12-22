@@ -17,6 +17,8 @@ import (
 	"git.packden.us/crueber/apple-omarchy-themes/internal/macos"
 	"git.packden.us/crueber/apple-omarchy-themes/internal/palette"
 	"git.packden.us/crueber/apple-omarchy-themes/internal/state"
+	"git.packden.us/crueber/apple-omarchy-themes/internal/updater"
+	"git.packden.us/crueber/apple-omarchy-themes/internal/version"
 )
 
 // CatalogResponse is returned to the frontend when loading the Omarchy catalog.
@@ -106,6 +108,7 @@ type OmarchyService struct {
 	catalog    *catalog.Client
 	downloader *catalog.Downloader
 	registry   *adapters.Registry
+	updater    *updater.Manager
 
 	mu            sync.RWMutex
 	app           *application.App
@@ -127,7 +130,7 @@ func New() (*OmarchyService, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &OmarchyService{
+	svc := &OmarchyService{
 		store:      store,
 		catalog:    catalog.NewClient(store.CacheDir()),
 		downloader: catalog.NewDownloader(store.ThemesDir()),
@@ -136,7 +139,46 @@ func New() (*OmarchyService, error) {
 		live: LiveStatus{
 			Phase: "idle",
 		},
-	}, nil
+	}
+	initSettings := store.GetSettings()
+	var lastChecked time.Time
+	if initSettings.Updates.LastCheckedAt != "" {
+		if parsed, err := time.Parse(time.RFC3339, initSettings.Updates.LastCheckedAt); err == nil {
+			lastChecked = parsed
+		}
+	}
+	svc.updater = updater.NewManager(updater.Config{
+		CurrentVersion: version.Current(),
+		Repository:     updater.DefaultRepository,
+		CheckInterval:  24 * time.Hour,
+		AutoCheck:      initSettings.Updates.AutoCheck,
+		LastCheckedAt:  lastChecked,
+		SkippedVersion: initSettings.Updates.SkippedVersion,
+		OnCheckRecorded: func(t time.Time) {
+			_ = svc.store.RecordUpdateCheck(t)
+			svc.emit("state:changed", svc.store.GetActiveState())
+		},
+		OnSkippedChanged: func(ver string) {
+			_ = svc.store.SetSkippedUpdateVersion(ver)
+			svc.emit("state:changed", svc.store.GetActiveState())
+		},
+		OnStatus: func(st updater.Status) {
+			svc.emit("update:status", st)
+			svc.notifyTray()
+		},
+		OnProgress: func(p updater.Progress) {
+			svc.emit("update:progress", p)
+		},
+		OnQuit: func() {
+			svc.mu.RLock()
+			app := svc.app
+			svc.mu.RUnlock()
+			if app != nil {
+				app.Quit()
+			}
+		},
+	})
+	return svc, nil
 }
 
 // SetApp attaches the Wails application instance for event emission and dialogs.
@@ -697,6 +739,7 @@ func (s *OmarchyService) UpdateSettings(next state.Settings) (state.Settings, er
 	}
 	saved := s.store.GetSettings()
 	s.pushMonitorConfig(saved)
+	s.updater.SyncPreferences(saved.Updates.AutoCheck, saved.Updates.SkippedVersion)
 
 	if prev.LaunchAtLogin != saved.LaunchAtLogin {
 		if err := macos.SetLoginItemEnabled(saved.LaunchAtLogin); err != nil {
@@ -866,6 +909,52 @@ func findTheme(cat *catalog.Catalog, slug string) (catalog.CatalogTheme, bool) {
 		}
 	}
 	return catalog.CatalogTheme{}, false
+}
+
+// StartUpdateScheduler starts daily GitHub Releases update checks.
+func (s *OmarchyService) StartUpdateScheduler() {
+	s.updater.Start()
+}
+
+// StopUpdateScheduler stops the background update check scheduler.
+func (s *OmarchyService) StopUpdateScheduler() {
+	s.updater.Stop()
+}
+
+// GetAppVersion returns the running application version without a leading "v".
+func (s *OmarchyService) GetAppVersion() string {
+	return version.Current()
+}
+
+// GetUpdateStatus returns the current auto-updater status snapshot.
+func (s *OmarchyService) GetUpdateStatus() updater.Status {
+	return s.updater.Status()
+}
+
+// CheckForUpdates checks GitHub Releases for a newer version.
+// When manual is false, auto_check and the 24-hour interval are respected.
+func (s *OmarchyService) CheckForUpdates(manual bool) (updater.Status, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
+	defer cancel()
+	return s.updater.Check(ctx, manual)
+}
+
+// InstallUpdate downloads, verifies, extracts, validates, and stages the available update,
+// then spawns the detached swap helper and quits the application.
+func (s *OmarchyService) InstallUpdate() error {
+	ctx, cancel := context.WithTimeout(context.Background(), 12*time.Minute)
+	defer cancel()
+	return s.updater.Install(ctx)
+}
+
+// SkipUpdateVersion records a version to suppress daily automatic update prompts for.
+func (s *OmarchyService) SkipUpdateVersion(ver string) updater.Status {
+	return s.updater.SkipVersion(ver)
+}
+
+// ClearSkippedUpdateVersion clears any skipped update version preference.
+func (s *OmarchyService) ClearSkippedUpdateVersion() updater.Status {
+	return s.updater.ClearSkippedVersion()
 }
 
 func findScene(theme catalog.CatalogTheme, stem string) (catalog.Scene, bool) {

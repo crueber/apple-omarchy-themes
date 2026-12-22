@@ -18,6 +18,9 @@ import * as adapters$0 from "../adapters/models.js";
 import * as state$0 from "../state/models.js";
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore: Unused imports
+import * as updater$0 from "../updater/models.js";
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore: Unused imports
 import * as application$0 from "../../../../../github.com/wailsapp/wails/v3/pkg/application/models.js";
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -32,10 +35,25 @@ export function ApplyTheme(req: $models.ApplyThemeRequest): $CancellablePromise<
 }
 
 /**
+ * CheckForUpdates checks GitHub Releases for a newer version.
+ * When manual is false, auto_check and the 24-hour interval are respected.
+ */
+export function CheckForUpdates(manual: boolean): $CancellablePromise<updater$0.Status> {
+    return $Call.ByID(3337314413, manual);
+}
+
+/**
  * ClearCache deletes cached themes except the currently active theme.
  */
 export function ClearCache(): $CancellablePromise<void> {
     return $Call.ByID(1688018027);
+}
+
+/**
+ * ClearSkippedUpdateVersion clears any skipped update version preference.
+ */
+export function ClearSkippedUpdateVersion(): $CancellablePromise<updater$0.Status> {
+    return $Call.ByID(1438017048);
 }
 
 /**
@@ -57,6 +75,13 @@ export function GetActiveState(): $CancellablePromise<state$0.ActiveState> {
  */
 export function GetAdapters(): $CancellablePromise<adapters$0.AdapterInfo[] | null> {
     return $Call.ByID(2959109878);
+}
+
+/**
+ * GetAppVersion returns the running application version without a leading "v".
+ */
+export function GetAppVersion(): $CancellablePromise<string> {
+    return $Call.ByID(2030637483);
 }
 
 /**
@@ -92,6 +117,21 @@ export function GetSettings(): $CancellablePromise<state$0.Settings> {
  */
 export function GetThemeDetail(slug: string): $CancellablePromise<$models.ThemeDetailResponse | null> {
     return $Call.ByID(3973340162, slug);
+}
+
+/**
+ * GetUpdateStatus returns the current auto-updater status snapshot.
+ */
+export function GetUpdateStatus(): $CancellablePromise<updater$0.Status> {
+    return $Call.ByID(983269453);
+}
+
+/**
+ * InstallUpdate downloads, verifies, extracts, validates, and stages the available update,
+ * then spawns the detached swap helper and quits the application.
+ */
+export function InstallUpdate(): $CancellablePromise<void> {
+    return $Call.ByID(3067433132);
 }
 
 /**
@@ -158,6 +198,13 @@ export function SetTrayRefresher(r: $models.TrayRefresher): $CancellablePromise<
 }
 
 /**
+ * SkipUpdateVersion records a version to suppress daily automatic update prompts for.
+ */
+export function SkipUpdateVersion(ver: string): $CancellablePromise<updater$0.Status> {
+    return $Call.ByID(260512256, ver);
+}
+
+/**
  * StartEngineListener begins forwarding native macOS engine events to Wails and the tray.
  */
 export function StartEngineListener(): $CancellablePromise<void> {
@@ -165,10 +212,24 @@ export function StartEngineListener(): $CancellablePromise<void> {
 }
 
 /**
+ * StartUpdateScheduler starts daily GitHub Releases update checks.
+ */
+export function StartUpdateScheduler(): $CancellablePromise<void> {
+    return $Call.ByID(2481894484);
+}
+
+/**
  * StopEngineListener stops the background native event forwarding goroutine.
  */
 export function StopEngineListener(): $CancellablePromise<void> {
     return $Call.ByID(1813823724);
+}
+
+/**
+ * StopUpdateScheduler stops the background update check scheduler.
+ */
+export function StopUpdateScheduler(): $CancellablePromise<void> {
+    return $Call.ByID(933197580);
 }
 
 /**

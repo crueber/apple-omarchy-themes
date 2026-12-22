@@ -6,5 +6,6 @@ export type {
     DisplaySettings,
     PowerSettings,
     Settings,
-    TriggerSettings
+    TriggerSettings,
+    UpdateSettings
 } from "./models.js";

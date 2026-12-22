@@ -43,7 +43,17 @@ PY
   fi
 done
 
-git add build/darwin/Info.plist build/darwin/Info.dev.plist
+if [ -f internal/version/version.go ]; then
+  python3 - internal/version/version.go "$clean" <<'PY'
+import re, sys
+path, ver = sys.argv[1], sys.argv[2]
+text = open(path, "r", encoding="utf-8").read()
+text = re.sub(r'(var\s+Version\s*=\s*")[^"]+(")', rf'\g<1>{ver}\g<2>', text)
+open(path, "w", encoding="utf-8").write(text)
+PY
+fi
+
+git add build/darwin/Info.plist build/darwin/Info.dev.plist internal/version/version.go
 if ! git diff --cached --quiet; then
   git config user.name "crueber"
   git config user.email "crueber@users.noreply.github.com"

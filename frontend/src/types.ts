@@ -2,6 +2,7 @@ import type { CatalogTheme, Collection } from "../bindings/git.packden.us/cruebe
 import type { AdapterInfo, ApplyResult } from "../bindings/git.packden.us/crueber/apple-omarchy-themes/internal/adapters/models";
 import type { Palette } from "../bindings/git.packden.us/crueber/apple-omarchy-themes/internal/palette/models";
 import type { ActiveState, Settings } from "../bindings/git.packden.us/crueber/apple-omarchy-themes/internal/state/models";
+import type { Status as UpdateStatus } from "../bindings/git.packden.us/crueber/apple-omarchy-themes/internal/updater/models";
 import type {
   CacheInfo,
   CatalogResponse,
@@ -23,7 +24,15 @@ export type {
   SceneStatus,
   Settings,
   ThemeDetailResponse,
+  UpdateStatus,
 };
+
+export interface UpdateProgress {
+  written: number;
+  total: number;
+  percent: number;
+  phase: string;
+}
 
 export interface DownloadProgress {
   slug: string;

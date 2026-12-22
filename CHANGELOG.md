@@ -4,6 +4,12 @@ All notable user-visible changes to Omarchy Themes for Mac are documented in thi
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Daily automatic update checker via GitHub Releases (`internal/updater` & `internal/version`) with persisted 24-hour wall-clock scheduling, fail-closed `SHA256SUMS` verification, strict single-`.app` zip extraction (`__MACOSX/`-safe), `codesign --verify --deep --strict` validation, and detached swap/rollback helper.
+- Menu-bar **Check for Updates...** / **Update Available** item, in-app update banner with live download progress and **Install & Restart** / **Skip** / **Later** controls, and a **Software Updates** card in **Mac Adapters** with daily auto-check toggle, last-checked timestamp, and **Check Now**.
+
 ## [0.2.0] - 2026-12-22
 
 ### Changed

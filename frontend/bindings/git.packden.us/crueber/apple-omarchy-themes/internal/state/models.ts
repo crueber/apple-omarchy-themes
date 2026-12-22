@@ -43,6 +43,7 @@ export interface Settings {
     "adapters": { [_ in string]?: boolean } | null;
     "adapter_options": { [_ in string]?: { [_ in string]?: string } | null } | null;
     "launch_at_login": boolean;
+    "updates": UpdateSettings;
 }
 
 /**
@@ -57,4 +58,13 @@ export interface TriggerSettings {
     "on_desktop_reveal": boolean;
     "reveal_threshold_pct": number;
     "cooldown_seconds": number;
+}
+
+/**
+ * UpdateSettings holds auto-updater preferences and persisted check metadata.
+ */
+export interface UpdateSettings {
+    "auto_check": boolean;
+    "last_checked_at": string;
+    "skipped_version": string;
 }

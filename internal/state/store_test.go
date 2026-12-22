@@ -6,6 +6,7 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestDefaultBaseDir(t *testing.T) {
@@ -47,6 +48,9 @@ func TestStoreDefaultsAndSettingsRoundTrip(t *testing.T) {
 	}
 	if got.AdapterOptions == nil {
 		t.Fatal("expected non-nil AdapterOptions map")
+	}
+	if !got.Updates.AutoCheck {
+		t.Fatalf("expected default Updates.AutoCheck=true, got %+v", got.Updates)
 	}
 
 	// Mutating returned copy must not affect internal store state.
@@ -232,5 +236,84 @@ func TestActiveAndOriginalStateLifecycle(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(base, originalFileName)); !os.IsNotExist(err) {
 		t.Fatalf("expected original_mac_state.json removed, err=%v", err)
+	}
+}
+
+func TestUpdateSettingsPersistenceAndLegacyDefaults(t *testing.T) {
+	base := t.TempDir()
+	// Legacy v0.2.0 settings.json without "updates" must default AutoCheck to true.
+	legacyJSON := `{"wallpaper_mode":"loop","sort_mode":"stars","triggers":{"reveal_threshold_pct":65,"cooldown_seconds":6},"adapters":{"macos-appearance":true}}`
+	if err := os.WriteFile(filepath.Join(base, settingsFileName), []byte(legacyJSON), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	s, err := NewStore(base)
+	if err != nil {
+		t.Fatalf("NewStore failed: %v", err)
+	}
+	got := s.GetSettings()
+	if !got.Updates.AutoCheck {
+		t.Fatalf("expected legacy settings to default Updates.AutoCheck=true, got %+v", got.Updates)
+	}
+
+	// Explicit false must persist cleanly.
+	got.Updates.AutoCheck = false
+	if err := s.SaveSettings(got); err != nil {
+		t.Fatal(err)
+	}
+	reloaded, err := NewStore(base)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if reloaded.GetSettings().Updates.AutoCheck {
+		t.Fatal("expected explicit Updates.AutoCheck=false to persist")
+	}
+
+	// RecordUpdateCheck and SetSkippedUpdateVersion persist atomically.
+	t1 := time.Date(2026, 12, 22, 12, 0, 0, 0, time.UTC)
+	if err := reloaded.RecordUpdateCheck(t1); err != nil {
+		t.Fatal(err)
+	}
+	if err := reloaded.SetSkippedUpdateVersion(" v0.3.0 "); err != nil {
+		t.Fatal(err)
+	}
+	after, err := NewStore(base)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if after.GetSettings().Updates.LastCheckedAt != "2026-12-22T12:00:00Z" {
+		t.Fatalf("LastCheckedAt=%q, want 2026-12-22T12:00:00Z", after.GetSettings().Updates.LastCheckedAt)
+	}
+	if after.GetSettings().Updates.SkippedVersion != "0.3.0" {
+		t.Fatalf("SkippedVersion=%q, want 0.3.0", after.GetSettings().Updates.SkippedVersion)
+	}
+
+	// Stale UI SaveSettings with empty or older LastCheckedAt must not roll back newer timestamp.
+	stale := after.GetSettings()
+	stale.Updates.LastCheckedAt = ""
+	if err := after.SaveSettings(stale); err != nil {
+		t.Fatal(err)
+	}
+	if after.GetSettings().Updates.LastCheckedAt != "2026-12-22T12:00:00Z" {
+		t.Fatalf("empty LastCheckedAt overwrote persisted timestamp: %q", after.GetSettings().Updates.LastCheckedAt)
+	}
+
+	older := after.GetSettings()
+	older.Updates.LastCheckedAt = "2026-12-20T00:00:00Z"
+	if err := after.SaveSettings(older); err != nil {
+		t.Fatal(err)
+	}
+	if after.GetSettings().Updates.LastCheckedAt != "2026-12-22T12:00:00Z" {
+		t.Fatalf("older LastCheckedAt overwrote newer timestamp: %q", after.GetSettings().Updates.LastCheckedAt)
+	}
+
+	// Newer LastCheckedAt is accepted.
+	newer := after.GetSettings()
+	newer.Updates.LastCheckedAt = "2026-12-23T12:00:00Z"
+	if err := after.SaveSettings(newer); err != nil {
+		t.Fatal(err)
+	}
+	if after.GetSettings().Updates.LastCheckedAt != "2026-12-23T12:00:00Z" {
+		t.Fatalf("newer LastCheckedAt was not saved: %q", after.GetSettings().Updates.LastCheckedAt)
 	}
 }

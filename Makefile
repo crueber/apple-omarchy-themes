@@ -26,14 +26,14 @@ lint: ## Run Go vet and frontend TypeScript check
 ifeq ($(UNAME_S),Darwin)
 	go vet ./...
 else
-	go vet ./internal/catalog ./internal/palette ./internal/state ./internal/adapters ./internal/macos
+	go vet ./internal/catalog ./internal/palette ./internal/state ./internal/adapters ./internal/macos ./internal/version ./internal/updater
 endif
 
 test: ## Run Go unit tests with race detector
 ifeq ($(UNAME_S),Darwin)
 	go test -race ./...
 else
-	go test -race ./internal/catalog ./internal/palette ./internal/state ./internal/adapters ./internal/macos
+	go test -race ./internal/catalog ./internal/palette ./internal/state ./internal/adapters ./internal/macos ./internal/version ./internal/updater
 endif
 
 test-slow: ## Run full test suite without cache

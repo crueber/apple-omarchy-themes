@@ -13,6 +13,8 @@ internal/service (OmarchyService)
    │                      ──► raw.githubusercontent.com/<owner>/<repo>/<commit>/...
    ├── internal/palette   ──► colors.toml / alacritty.toml → 25-key Palette + OKLab Mac Accent
    ├── internal/state     ──► ~/Library/Application Support/OmarchyThemesForMac/{settings,active,original_mac_state}.json
+   ├── internal/updater   ──► api.github.com/repos/crueber/apple-omarchy-themes/releases/latest (daily + SHA256SUMS)
+   ├── internal/version   ──► Release version string (overridden via -ldflags)
    ├── internal/adapters  ──► macOS appearance/accent + non-destructive app theme files
    └── internal/macos     ──► CGo Objective-C engine (AppKit + AVFoundation + Quartz)
 ```
@@ -36,3 +38,6 @@ Hard triggers use public/standard macOS notifications (`screensDidWake`, `com.ap
 
 ### 5. Trust Boundaries & Non-Sandboxed Rationale
 Writing optional theme files into `~/.config/`, `~/Library/Application Support/`, and user-selected Obsidian vaults requires a non-sandboxed macOS binary. Every adapter checks `os.Lstat` and refuses to overwrite or delete symlinked dotfiles. `OriginalMacState` is captured once before the first apply so reverting restores pre-Omarchy wallpapers, Light/Dark mode, Accent/Highlight colors, and editor themes.
+
+### 6. Daily GitHub Releases Auto-Updater (`internal/updater/`)
+Update checks persist `updates.last_checked_at` (RFC3339 UTC) in `settings.json` and run after a 15-second startup grace delay plus every 30 minutes of wall-clock uptime, querying GitHub Releases only once every 24 hours (surviving restarts and laptop sleep). Downloads require HTTPS, fail closed if `SHA256SUMS` or the asset digest is missing or mismatched, unpack strictly one `.app` bundle (ignoring `__MACOSX/` and `.DS_Store`, enforcing zip-slip and symlink-chain escape checks), verify `CFBundleIdentifier` and `codesign --verify --deep --strict` (matching the existing ad-hoc signed bundle's verification standard), and swap via a detached helper process (`OMARCHY_UPDATER_HELPER=1`) with automatic rollback on swap, validation, or relaunch failure.

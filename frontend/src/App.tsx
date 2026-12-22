@@ -2,7 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Events } from "@wailsio/runtime";
 import {
   ApplyTheme,
+  CheckForUpdates,
   ClearCache,
+  ClearSkippedUpdateVersion,
   DownloadAllScenes,
   GetActiveState,
   GetAdapters,
@@ -11,12 +13,15 @@ import {
   GetLiveStatus,
   GetSettings,
   GetThemeDetail,
+  GetUpdateStatus,
+  InstallUpdate,
   NextScene,
   OpenExternalURL,
   PickHookScript,
   PickObsidianVault,
   ReplayIntro,
   RevertToOriginal,
+  SkipUpdateVersion,
   SwitchScene,
   TogglePause,
   UpdateSettings,
@@ -39,6 +44,8 @@ import {
   SortMode,
   TabID,
   ThemeDetailResponse,
+  UpdateProgress,
+  UpdateStatus,
 } from "./types";
 
 const SORT_STORAGE_KEY = "omarchy_themes_for_mac_sort_mode";
@@ -81,6 +88,11 @@ const DEFAULT_SETTINGS: Settings = {
   adapters: { "macos-appearance": true },
   adapter_options: {},
   launch_at_login: false,
+  updates: {
+    auto_check: true,
+    last_checked_at: "",
+    skipped_version: "",
+  },
 };
 
 const EMPTY_ACTIVE: ActiveState = {
@@ -114,6 +126,26 @@ const EMPTY_CACHE: CacheInfo = {
   themes_dir: "",
 };
 
+const EMPTY_UPDATE_STATUS: UpdateStatus = {
+  state: "idle",
+  current_version: "0.3.0",
+  latest_version: "",
+  release_name: "",
+  release_notes: "",
+  release_url: "",
+  published_at: "",
+  asset_name: "",
+  asset_size: 0,
+  last_checked_at: "",
+  skipped_version: "",
+  can_self_install: false,
+  install_block_reason: "",
+  download_written: 0,
+  download_total: 0,
+  download_percent: 0,
+  error: "",
+};
+
 function App() {
   const [tab, setTab] = useState<TabID>("explore");
   const [themes, setThemes] = useState<CatalogTheme[]>([]);
@@ -138,6 +170,8 @@ function App() {
   const [adapters, setAdapters] = useState<AdapterInfo[]>([]);
   const [live, setLive] = useState<LiveStatus>(EMPTY_LIVE);
   const [cacheInfo, setCacheInfo] = useState<CacheInfo>(EMPTY_CACHE);
+  const [updateStatus, setUpdateStatus] = useState<UpdateStatus>(EMPTY_UPDATE_STATUS);
+  const [dismissedUpdateVersion, setDismissedUpdateVersion] = useState<string>("");
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -166,12 +200,13 @@ function App() {
 
   const refreshSideState = useCallback(async () => {
     try {
-      const [act, set, adp, lv, ci] = await Promise.all([
+      const [act, set, adp, lv, ci, up] = await Promise.all([
         GetActiveState(),
         GetSettings(),
         GetAdapters(),
         GetLiveStatus(),
         GetCacheInfo(),
+        GetUpdateStatus(),
       ]);
       if (act) setActive(act);
       if (set) {
@@ -187,6 +222,7 @@ function App() {
       if (adp) setAdapters(adp);
       if (lv) setLive(lv);
       if (ci) setCacheInfo(ci);
+      if (up) setUpdateStatus(up);
     } catch {
       // Ignore outside Wails runtime (e.g. standalone browser preview).
     }
@@ -212,6 +248,27 @@ function App() {
       offs.push(
         Events.On("engine:status", (ev: { data: LiveStatus }) => {
           if (ev.data) setLive(ev.data);
+        })
+      );
+      offs.push(
+        Events.On("update:status", (ev: { data: UpdateStatus }) => {
+          if (ev.data) setUpdateStatus(ev.data);
+        })
+      );
+      offs.push(
+        Events.On("update:progress", (ev: { data: UpdateProgress }) => {
+          if (!ev.data) return;
+          setUpdateStatus((prev) => ({
+            ...prev,
+            download_written: ev.data.written,
+            download_total: ev.data.total,
+            download_percent: ev.data.percent,
+          }));
+        })
+      );
+      offs.push(
+        Events.On("ui:open-updates", () => {
+          setTab("adapters");
         })
       );
     } catch {
@@ -392,6 +449,57 @@ function App() {
     }
   };
 
+  const handleCheckForUpdates = async () => {
+    try {
+      const st = await CheckForUpdates(true);
+      if (st) {
+        setUpdateStatus(st);
+        if (st.state === "available" && st.latest_version) {
+          setDismissedUpdateVersion("");
+          showToast(`Update v${st.latest_version} available`);
+        } else if (st.state === "up_to_date") {
+          showToast("You are up to date");
+        }
+      }
+    } catch (err) {
+      setError(`Update check failed: ${String(err)}`);
+    }
+  };
+
+  const handleInstallUpdate = async () => {
+    try {
+      await InstallUpdate();
+    } catch (err) {
+      setError(`Update install failed: ${String(err)}`);
+    }
+  };
+
+  const handleSkipUpdate = async (ver: string) => {
+    try {
+      const st = await SkipUpdateVersion(ver);
+      if (st) setUpdateStatus(st);
+      setDismissedUpdateVersion(ver);
+      const saved = await GetSettings();
+      if (saved) setSettings(saved);
+      showToast(`Skipped v${ver}`);
+    } catch (err) {
+      setError(String(err));
+    }
+  };
+
+  const handleClearSkippedUpdate = async () => {
+    try {
+      const st = await ClearSkippedUpdateVersion();
+      if (st) setUpdateStatus(st);
+      setDismissedUpdateVersion("");
+      const saved = await GetSettings();
+      if (saved) setSettings(saved);
+      showToast("Skipped version cleared");
+    } catch (err) {
+      setError(String(err));
+    }
+  };
+
   const handleCopy = async (text: string, label: string) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -481,6 +589,90 @@ function App() {
           </div>
         )}
 
+        {dismissedUpdateVersion !== updateStatus.latest_version &&
+          (updateStatus.state === "available" ||
+            updateStatus.state === "downloading" ||
+            updateStatus.state === "verifying" ||
+            updateStatus.state === "installing" ||
+            updateStatus.state === "restarting") && (
+            <div className="banner banner-update" style={{ marginBottom: 14 }}>
+              <div className="update-banner-body">
+                <div className="update-banner-title">
+                  {updateStatus.state === "available" &&
+                    `Update v${updateStatus.latest_version} is available`}
+                  {updateStatus.state === "downloading" &&
+                    `Downloading v${updateStatus.latest_version} (${updateStatus.download_percent}%)…`}
+                  {updateStatus.state === "verifying" &&
+                    `Verifying SHA-256 checksum for v${updateStatus.latest_version}…`}
+                  {updateStatus.state === "installing" &&
+                    `Installing v${updateStatus.latest_version}…`}
+                  {updateStatus.state === "restarting" &&
+                    `Restarting into v${updateStatus.latest_version}…`}
+                </div>
+                {updateStatus.state === "available" && !updateStatus.can_self_install && updateStatus.install_block_reason && (
+                  <div className="update-banner-sub">{updateStatus.install_block_reason}</div>
+                )}
+                {(updateStatus.state === "downloading" ||
+                  updateStatus.state === "verifying" ||
+                  updateStatus.state === "installing") && (
+                  <div className="update-progress-track">
+                    <div
+                      className="update-progress-fill"
+                      style={{
+                        width: `${
+                          updateStatus.state === "downloading"
+                            ? Math.min(100, Math.max(0, updateStatus.download_percent))
+                            : 100
+                        }%`,
+                      }}
+                    />
+                  </div>
+                )}
+              </div>
+              {updateStatus.state === "available" && (
+                <div className="update-banner-actions">
+                  {updateStatus.can_self_install ? (
+                    <button
+                      className="btn btn-sm btn-primary"
+                      onClick={() => void handleInstallUpdate()}
+                    >
+                      Install &amp; Restart
+                    </button>
+                  ) : (
+                    updateStatus.release_url && (
+                      <button
+                        className="btn btn-sm btn-primary"
+                        onClick={() => void OpenExternalURL(updateStatus.release_url)}
+                      >
+                        Download on GitHub
+                      </button>
+                    )
+                  )}
+                  {updateStatus.release_url && (
+                    <button
+                      className="btn btn-sm"
+                      onClick={() => void OpenExternalURL(updateStatus.release_url)}
+                    >
+                      Release Notes
+                    </button>
+                  )}
+                  <button
+                    className="btn btn-sm"
+                    onClick={() => void handleSkipUpdate(updateStatus.latest_version)}
+                  >
+                    Skip
+                  </button>
+                  <button
+                    className="btn btn-sm"
+                    onClick={() => setDismissedUpdateVersion(updateStatus.latest_version)}
+                  >
+                    Later
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
         {tab === "explore" && (
           <ThemeGrid
             themes={themes}
@@ -514,11 +706,16 @@ function App() {
             settings={settings}
             live={live}
             cacheInfo={cacheInfo}
+            updateStatus={updateStatus}
             onUpdateSettings={(next) => void handleUpdateSettings(next)}
             onPickVault={() => void handlePickVault()}
             onPickHookScript={() => void handlePickHookScript()}
             onRevert={() => void handleRevert()}
             onClearCache={() => void handleClearCache()}
+            onCheckForUpdates={() => void handleCheckForUpdates()}
+            onInstallUpdate={() => void handleInstallUpdate()}
+            onClearSkippedUpdate={() => void handleClearSkippedUpdate()}
+            onOpenExternalURL={(url) => void OpenExternalURL(url)}
             onCopy={(txt, label) => void handleCopy(txt, label)}
           />
         )}
